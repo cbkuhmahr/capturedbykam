@@ -42,6 +42,57 @@ function publicSquareMessage(body) {
   return "Payment could not be completed. Please try again.";
 }
 
+
+const CAMPAIGN_FUNCTION = "https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns";
+async function campaignRelay(action,payload,secret){
+ const response=await fetch(CAMPAIGN_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","x-cbk-campaign-relay":secret},body:JSON.stringify({action,...payload})});
+ return {response,data:await response.json().catch(()=>({}))};
+}
+async function campaignPayment(body,res,config){
+ const {accessToken,resendKey,host,environment}=config,secret=process.env.CBK_CAMPAIGN_RELAY_SECRET||"";
+ if(secret.length<32||process.env.CBK_CAMPAIGN_PAYMENTS_ENABLED!=="true"||environment!=="production")return res.status(503).json({error:"Campaign checkout is not open."});
+ const sourceId=String(body.source_id||"");
+ if(!sourceId||sourceId.length>4000||!resendKey)return res.status(400).json({error:"Secure payment is unavailable."});
+ let held;
+ try{
+ const locationId=await resolveSquareLocation(accessToken,host);
+ if(!locationId)return res.status(503).json({error:"Payment location unavailable."});
+ held=await campaignRelay("reserve",body,secret);
+ if(!held.response.ok)return res.status(held.response.status).json({error:held.data.error||"Registration could not be started."});
+ const id=held.data.id,amount=held.data.amount_cents;
+ if(!id||!Number.isInteger(amount)||amount<100)return res.status(503).json({error:"Reservation unavailable."});
+ if(held.data.existing){
+  if(["paid","scheduled","completed","delivered"].includes(held.data.state))return res.status(200).json({paid:true,reference:id,amount_cents:amount,receipt_sent:!!held.data.receipt_sent_at});
+  return res.status(409).json({error:"This payment attempt is already recorded. Do not pay again; contact CBK with reference "+id+".",pending:true,reference:id});
+ }
+ const squareResponse=await fetch(host+"/v2/payments",{method:"POST",headers:{"Authorization":"Bearer "+accessToken,"Square-Version":"2026-09-16","Content-Type":"application/json"},body:JSON.stringify({source_id:sourceId,idempotency_key:id,amount_money:{amount,currency:"USD"},autocomplete:true,location_id:locationId,reference_id:id,note:"CBK campaign reservation "+id})});
+ const squareBody=await squareResponse.json().catch(()=>({})),payment=squareBody.payment;
+ if(!squareResponse.ok||!payment?.id){
+  const decline=["CARD_DECLINED","GENERIC_DECLINE","INSUFFICIENT_FUNDS","TRANSACTION_LIMIT","INVALID_EXPIRATION","VERIFY_CVV_FAILURE","VERIFY_AVS_FAILURE","INVALID_CARD_DATA"].includes(squareBody?.errors?.[0]?.code||"")&&squareResponse.status<500;
+  await campaignRelay("paymentResult",{id,outcome:decline?"declined":"uncertain"},secret).catch(()=>{});
+  return res.status(decline?402:409).json({error:decline?"Payment declined. No charge completed.":"Payment status needs verification. Do not pay again; contact CBK with reference "+id+".",pending:!decline,reference:id});
+ }
+ if(payment.status!=="COMPLETED"||payment.amount_money?.amount!==amount||payment.amount_money?.currency!=="USD"||payment.reference_id!==id||payment.location_id!==locationId){
+  await campaignRelay("paymentResult",{id,outcome:"uncertain"},secret).catch(()=>{});
+  return res.status(409).json({error:"Payment needs verification. Do not pay again.",pending:true,reference:id});
+ }
+ const completion=await campaignRelay("paymentResult",{id,outcome:"paid",amount_cents:amount,currency:"USD",reference:id,payment_id:payment.id},secret);
+ if(!completion.response.ok||!completion.data.paid)return res.status(409).json({error:"Payment was received by the processor; reservation needs reconciliation. Do not pay again.",pending:true,reference:id});
+ let receiptSent=!!completion.data.receipt_sent;
+ if(!receiptSent){
+ try{
+ const msg="Your CBK reservation is confirmed.\nReference: "+id+"\nPaid: $"+(amount/100).toFixed(2)+" USD. Balance: $0.00.\nCBK will contact you to confirm the session date and location.\n\nAccepted agreement ("+completion.data.terms_version+"):\n"+completion.data.terms_text+"\n\nQuestions: kam@capturedbykam.com";
+ const mail=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+resendKey,"Content-Type":"application/json","Idempotency-Key":"cbk-campaign-"+id},body:JSON.stringify({from:"Captured by Kam <hello@capturedbykam.com>",to:[completion.data.email],subject:"CBK campaign booking confirmed",text:msg})});
+ if(mail.ok){receiptSent=true;await campaignRelay("receiptSent",{id},secret).catch(()=>{});}
+ }catch{}
+ }
+ return res.status(200).json({paid:true,reference:id,amount_cents:amount,receipt_sent:receiptSent});
+ }catch{
+ if(held?.data?.id){await campaignRelay("paymentResult",{id:held.data.id,outcome:"uncertain"},secret).catch(()=>{});return res.status(409).json({pending:true,reference:held.data.id,error:"Payment status needs review. Do not pay again."});}
+ return res.status(503).json({error:"Checkout temporarily unavailable. No payment was initiated by this request."});
+ }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -70,6 +121,7 @@ module.exports = async function handler(req, res) {
     try { body = JSON.parse(body); } catch { body = {}; }
   }
 
+  if (body.action === "campaignPay") return campaignPayment(body,res,{accessToken,resendKey,host,environment});
   const sourceId = String(body.source_id || "");
   const orderId = String(body.order_id || "");
   const checkoutToken = String(body.checkout_token || "");
