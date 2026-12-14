@@ -73,7 +73,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify(body)
       });
     } else {
-      response = await fetch(ADMIN_FUNCTION, {
+      response = await fetch(action.startsWith("campaignAdmin") ? "https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns" : ADMIN_FUNCTION, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
