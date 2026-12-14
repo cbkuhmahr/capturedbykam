@@ -1,0 +1,184 @@
+/* CBK mobile-first design standard — one presentation layer, original copy and business logic retained. */
+:root{--cbk-ui-sans:"Space Grotesk",Arial,sans-serif;--cbk-ui-mono:"IBM Plex Mono",ui-monospace,monospace;--cbk-ui-ink:#141514;--cbk-ui-paper:#f5f5f1;--cbk-ui-accent:#f3693b;--cbk-ui-body:1.0625rem;--cbk-ui-caption:.8125rem;--cbk-ui-touch:48px;--cbk-ui-gutter:clamp(16px,4.1vw,20px)}
+.cbk-unified-mobile-header{display:none}
+.cbk-responsive{min-width:0}
+.cbk-responsive :where(img,video,canvas,iframe){max-width:100%}
+.cbk-responsive :where(input,select,textarea){max-width:100%;min-width:0}
+.cbk-responsive :where(h1,h2,h3,p,figcaption,label,summary){overflow-wrap:break-word}
+.cbk-responsive :where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--cbk-ui-accent);outline-offset:2px}
+.cbk-responsive .cbk-play-edge{box-sizing:border-box}
+.cbk-page-senior,.cbk-page-promotions,.cbk-page-game{font-family:var(--cbk-ui-sans)}
+.cbk-page-senior small,.cbk-page-promotions small,.cbk-page-game small,.cbk-page-game .mono{font-family:var(--cbk-ui-mono)}
+.cbk-page-senior h1,.cbk-page-promotions h1,.cbk-page-game h1{font-family:var(--cbk-ui-sans)}
+.cbk-page-senior header,.cbk-page-promotions header,.cbk-page-game header{align-items:center;gap:12px;flex-wrap:wrap}
+.cbk-chapter-picker{border:1px solid #666;margin:16px 0 12px;padding:0 12px;background:#202020}
+.cbk-chapter-picker>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font-weight:700}
+.cbk-chapter-picker>summary::-webkit-details-marker{display:none}
+.cbk-chapter-picker>summary::after{content:"+";font:700 1.3rem var(--cbk-ui-mono);color:var(--cbk-ui-accent)}
+.cbk-chapter-picker[open]>summary::after{content:"−"}
+.cbk-chapter-picker .chapters{margin:0 0 12px}
+@media(max-width:840px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+ .cbk-public-page>[data-cbk-desktop-header]{display:none!important}
+ .cbk-public-page>.cbk-unified-mobile-header{display:flex;position:sticky;top:0;z-index:60;align-items:center;justify-content:space-between;gap:8px;min-height:60px;width:100%;max-width:none;margin:0;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border:0;border-bottom:3px solid var(--cbk-ui-ink);background:var(--cbk-ui-paper);color:var(--cbk-ui-ink);box-sizing:border-box;font-family:var(--cbk-ui-sans)}
+ .cbk-unified-mobile-header .cbk-mobile-brand{display:flex;align-items:center;gap:9px;min-width:0;min-height:48px;color:inherit;text-decoration:none;white-space:nowrap}
+ .cbk-mobile-brand-mark{font-size:1.8rem;line-height:1;font-weight:700;letter-spacing:-.1em}
+ .cbk-mobile-brand-mark b{color:var(--cbk-ui-accent)}
+ .cbk-mobile-brand-name{font:600 .6875rem/1.25 var(--cbk-ui-mono);letter-spacing:-.025em}
+ .cbk-unified-mobile-header details{margin:0;position:static;min-width:0}
+ .cbk-unified-mobile-header summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:74px;padding:0 4px;list-style:none;cursor:pointer;font:700 .875rem/1.25 var(--cbk-ui-mono)}
+ .cbk-unified-mobile-header summary::-webkit-details-marker{display:none}
+ .cbk-unified-mobile-header summary::after{content:"+";color:var(--cbk-ui-accent);font-size:1.2rem}
+ .cbk-unified-mobile-header details[open] summary::after{content:"−"}
+ .cbk-unified-mobile-header nav{position:absolute;top:100%;left:0;right:0;display:grid;max-height:calc(100vh - 65px);max-height:calc(100dvh - 65px);overflow:auto;padding:8px var(--cbk-ui-gutter) max(12px,env(safe-area-inset-bottom));background:var(--cbk-ui-ink);color:var(--cbk-ui-paper);box-shadow:0 12px 24px #0004}
+ .cbk-unified-mobile-header details:not([open]) nav{display:none}
+ .cbk-unified-mobile-header nav a{display:flex;align-items:center;min-height:48px;padding:10px 6px;color:inherit;border-bottom:1px solid #ffffff29;font:650 .9375rem/1.35 var(--cbk-ui-sans);text-decoration:none}
+ .cbk-unified-mobile-header nav a:last-child{margin-top:8px;padding-inline:12px;background:var(--cbk-ui-accent);color:var(--cbk-ui-ink);border:0}
+ .cbk-responsive :where(main,section,article,figure,form,fieldset,.studio-section-head,.studio-split,.studio-form-wrap,.studio-retainer,.cbk-project-copy){min-width:0}
+ .cbk-public-page{font-family:var(--cbk-ui-sans);font-size:1rem;line-height:1.5}
+ .cbk-responsive :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:1.0625rem;line-height:1.4;min-height:48px}
+ .cbk-responsive :where(input[type=checkbox],input[type=radio]){width:20px;height:20px;min-height:20px;flex-shrink:0}
+ .cbk-public-page :where(.button,.studio-button,.booking-submit,.cta,.piAction){min-height:48px;font-size:.9375rem;line-height:1.3;white-space:normal;overflow-wrap:break-word;text-align:center}
+ .cbk-public-page :where(.studio-copy,.studio-page-hero p,.studio-service-row p,.cbk-section-head>p,.cbk-project-copy p,.cbk-gallery-description){font-family:var(--cbk-ui-sans);font-size:1.0625rem;line-height:1.55}
+ .cbk-public-page :where(.studio-kicker,.studio-footer-brand span,.studio-step span,.cbk-project-date,.cbk-photo-code){font-size:.8125rem;line-height:1.4}
+ .cbk-public-page :where(.studio-footer-links a,.cbk-footer-info nav a){font-size:.875rem;display:inline-flex;align-items:center;min-height:44px}
+ .cbk-page-home .cbk-hero-copy{min-height:0;gap:18px;padding:24px var(--cbk-ui-gutter)}
+ .cbk-page-home .cbk-hero h1{font-size:clamp(2rem,10.5vw,3rem);letter-spacing:-.075em;line-height:.96;max-width:none}
+ .cbk-page-home .cbk-hero-bottom{gap:10px;flex-direction:column;align-items:flex-start}
+ .cbk-page-home .cbk-hero-bottom p{font-size:1.0625rem;line-height:1.5;max-width:36ch}
+ .cbk-page-home :is(.cbk-microline,.cbk-caption-code,.cbk-eyebrow,.cbk-entry-eyebrow,.cbk-entry-meta,.cbk-aside-detail,.cbk-shop-topline,.cbk-service>span:first-child,.cbk-service small,.cbk-footer-lead>span,.cbk-footer-info>span,.cbk-footer-info small){font-size:.8125rem;line-height:1.45;letter-spacing:0}
+ .cbk-page-home .cbk-hero-image{height:auto;min-height:0;aspect-ratio:16/11}
+ .cbk-page-home .cbk-hero-image:after{inset:16px}
+ .cbk-page-home .cbk-corner-label{font-size:.75rem;padding:10px 14px;flex-wrap:wrap;gap:4px}
+ .cbk-page-home .cbk-entry{grid-template-columns:1fr}
+ .cbk-page-home .cbk-entry-link{min-height:0;padding:18px var(--cbk-ui-gutter);gap:9px}
+ .cbk-page-home .cbk-entry-label{font-size:clamp(1.375rem,5.6vw,1.75rem);letter-spacing:-.045em}
+ .cbk-page-home .cbk-section-aside{display:flex;min-height:0;padding:22px var(--cbk-ui-gutter)}
+ .cbk-page-home .cbk-section-aside p:not(.cbk-eyebrow){font-size:1rem;align-self:flex-start;max-width:30ch}
+ .cbk-page-home :is(.cbk-section-aside h2,.cbk-services-title h2,.cbk-shop-intro h2,.cbk-footer-lead strong){font-size:clamp(2rem,8.8vw,2.65rem);line-height:.98;letter-spacing:-.06em}
+ .cbk-page-home .cbk-image-tile{height:auto;aspect-ratio:4/5;min-height:0}
+ .cbk-page-home .cbk-image-tile:last-child{height:auto;aspect-ratio:16/11}
+ .cbk-page-home .cbk-image-tile figcaption{font-size:.75rem;line-height:1.35;min-height:0;padding:10px 12px}
+ .cbk-page-home .cbk-shop-intro>p:not(.cbk-eyebrow){font-size:1.0625rem;line-height:1.5}
+ .cbk-page-home .cbk-inline-link{min-height:44px;display:inline-flex;align-items:center;font-size:.875rem}
+ .cbk-page-home .cbk-shop-gallery .studio-work-card{height:auto;aspect-ratio:4/3}
+ .cbk-page-home .cbk-shop-gallery .studio-work-card:only-child{height:auto;aspect-ratio:16/10}
+ .cbk-page-home .cbk-shop-gallery .studio-work-overlay span{font-size:.75rem}
+ .cbk-page-home .cbk-shop-gallery .studio-work-overlay strong{font-size:1rem}
+ .cbk-page-home .cbk-service{min-height:150px;padding:16px 12px;gap:8px}
+ .cbk-page-home .cbk-service strong{font-size:1.125rem;line-height:1.2}
+ .cbk-page-home .cbk-services-title{min-height:0;gap:12px;flex-direction:column;align-items:flex-start}
+ .cbk-page-home .cbk-footer-lead{min-height:0;gap:18px}
+ .cbk-page-home .cbk-ticker{font-size:.75rem}
+ .cbk-public-page :is(#cbk-senior-holiday,#senior-promo,#senior-feature){padding:18px var(--cbk-ui-gutter)!important;gap:12px}
+ .cbk-public-page :is(#cbk-senior-holiday,#senior-promo,#senior-feature) h2{font-size:clamp(1.5rem,6.5vw,2rem)!important;line-height:1.06!important;letter-spacing:-.04em}
+ .cbk-public-page :is(#cbk-senior-holiday,#senior-promo,#senior-feature) a{display:flex!important;align-items:center;justify-content:center;min-height:48px;width:100%;max-width:100%;box-sizing:border-box;white-space:normal!important;overflow-wrap:break-word;text-align:center;font-size:.9375rem;line-height:1.3;padding:12px 14px!important}
+ .cbk-page-home #cbk-senior-holiday>div{width:100%;min-width:0}
+ .cbk-public-page.studio-body :is(.studio-page-hero h1,.shop-compact-hero h1){font-size:clamp(1.875rem,8.5vw,2.375rem);line-height:1.02;letter-spacing:-.045em}
+ .cbk-public-page.studio-body :is(.studio-section-head h2,.cbk-section-head h2){font-size:clamp(1.375rem,5.9vw,1.75rem);line-height:1.15;letter-spacing:-.035em}
+ .cbk-public-page.studio-body .studio-quote{font-size:clamp(1.5rem,6.5vw,2rem);line-height:1.13}
+ .cbk-public-page.studio-body :is(.studio-page-hero,.studio-section){padding:24px var(--cbk-ui-gutter)}
+ .cbk-public-page.studio-body :is(.studio-split,.studio-form-wrap,.studio-retainer,.studio-section-head){grid-template-columns:minmax(0,1fr);gap:16px}
+ .cbk-public-page.studio-body .booking-form{padding:16px;gap:16px}
+ .cbk-public-page.studio-body .booking-form .form-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .cbk-public-page.studio-body .booking-form label>span{font-size:.9375rem;line-height:1.4;letter-spacing:0;text-transform:none}
+ .cbk-public-page.studio-body .booking-form :is(input:not([type=checkbox]),select,textarea){font:400 1.0625rem/1.4 var(--cbk-ui-sans);min-height:48px}
+ .cbk-public-page.studio-body .terms-check span{font-size:1rem!important}
+ .cbk-public-page.studio-body .booking-submit{width:100%;font-size:1rem;min-height:48px}
+ .cbk-public-page.studio-body .studio-steps{grid-template-columns:1fr}
+ .cbk-public-page.studio-body .studio-step{border-right:0;border-bottom:2px solid var(--cbk-ui-ink)}
+ .cbk-public-page.studio-body .studio-step:last-child{border-bottom:0}
+ .cbk-public-page.studio-body .cbk-project-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .cbk-public-page.studio-body .cbk-project-card{grid-template-columns:minmax(0,1fr);min-width:0}
+ .cbk-public-page.studio-body .cbk-project-cover{min-height:0;height:auto;aspect-ratio:4/3}
+ .cbk-public-page.studio-body .cbk-project-copy h3{font-size:1.25rem;line-height:1.2}
+ .cbk-public-page.studio-body .cbk-project-bottom{flex-wrap:wrap}
+ .cbk-public-page.studio-body :is(.cbk-gallery-section,.cbk-photo-section){width:100%;padding:20px var(--cbk-ui-gutter);margin:0}
+ .cbk-public-page.studio-body .cbk-section-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+ .cbk-public-page.studio-body .cbk-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cbk-public-page.studio-body .cbk-selection-bar{top:63px;padding:10px;gap:8px;flex-wrap:wrap}
+ .cbk-public-page.studio-body .cbk-selection-bar :is(button,a){min-height:48px;max-width:100%;white-space:normal;font-size:.9375rem}
+ .cbk-public-page.studio-body .cbk-order-panel{height:100%;height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain}
+ .cbk-public-page.studio-body .cbk-order-panel :is(input:not([type=checkbox]),textarea,select){font-size:1.0625rem;min-height:48px}
+ .cbk-public-page.studio-body .cbk-close{width:44px;height:44px;display:grid;place-items:center}
+ .cbk-public-page.studio-body .cbk-checkout-steps{flex-wrap:wrap}
+ .cbk-public-page.studio-body .cbk-game-day{width:calc(100% - 2 * var(--cbk-ui-gutter));grid-template-columns:minmax(0,1fr);padding:16px}
+ .cbk-page-senior main,.cbk-page-promotions main{padding:var(--cbk-ui-gutter)}
+ .cbk-page-senior .hero{grid-template-columns:minmax(0,1fr)}
+ .cbk-page-senior .hero>div{padding:20px var(--cbk-ui-gutter)}
+ .cbk-page-senior h1{font-size:clamp(2.25rem,10.5vw,3rem);line-height:1;letter-spacing:-.055em}
+ .cbk-page-senior .price{min-height:0;gap:12px}
+ .cbk-page-senior .price strong{font-size:clamp(4rem,21vw,6rem);line-height:1}
+ .cbk-page-senior .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cbk-page-senior .details>div{padding:14px 10px}
+ .cbk-page-senior .details strong{font-size:1.0625rem;line-height:1.4}
+ .cbk-page-senior :is(h2,.form-area h2),.cbk-page-promotions h2{font-size:clamp(1.375rem,6.1vw,1.75rem);line-height:1.15}
+ .cbk-page-promotions h1{font-size:clamp(1.875rem,8.5vw,2.375rem);line-height:1.08}
+ .cbk-page-senior :is(p,label,.notice),.cbk-page-promotions :is(p,label,li,pre){font-size:1.0625rem;line-height:1.55}
+ .cbk-page-senior .fine{font-size:.875rem;line-height:1.5}
+ .cbk-page-senior small,.cbk-page-promotions small{font-size:.8125rem;letter-spacing:.025em}
+ .cbk-page-senior :is(button,.cta),.cbk-page-promotions button{min-height:48px;max-width:100%;width:100%;font-size:1rem}
+ .cbk-page-senior .check,.cbk-page-promotions label.check{display:flex;align-items:flex-start;gap:10px}
+ .cbk-page-senior .form-area{margin:24px 0}
+ .cbk-page-promotions section{padding:16px;margin:12px 0}
+ .cbk-page-game main,.cbk-page-game>header{padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+ .cbk-page-game>header{padding-top:max(12px,env(safe-area-inset-top));gap:8px}
+ .cbk-page-game>header a{font-size:.8125rem;min-height:44px;display:inline-flex;align-items:center}
+ .cbk-page-game h1{font-size:clamp(2rem,9vw,2.625rem);margin:8px 0;line-height:.97}
+ .cbk-page-game main>p{font-size:1rem;line-height:1.45;margin-block:8px}
+ .cbk-page-game .modebar{margin:12px 0 0;gap:6px}
+ .cbk-page-game .modebar button{min-height:44px;flex:1 1 120px;font-size:.875rem;padding:8px 10px}
+ .cbk-page-game .modebar span{flex-basis:100%;font-size:.8125rem}
+ .cbk-page-game .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .cbk-page-game .chapters button{min-width:0;min-height:68px;padding:9px}
+ .cbk-page-game .chapters button small{font-size:.75rem}
+ .cbk-page-game .chapters strong{font-size:.9375rem;line-height:1.25}
+ .cbk-page-game .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px;margin:8px 0}
+ .cbk-page-game .stats>div:first-child{grid-column:1/-1}
+ .cbk-page-game .stats strong{font-size:1.0625rem;line-height:1.3}
+ .cbk-page-game .stats small{font-size:.75rem;line-height:1.3}
+ .cbk-page-game .finder-label{font-size:.6875rem}
+ .cbk-page-game .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .cbk-page-game .controls button{min-width:0;min-height:48px;font-size:.875rem;line-height:1.25;padding:10px 8px}
+ .cbk-page-game .controls #shutter{grid-column:1/-1;font-size:1.0625rem;min-height:54px}
+ .cbk-page-game .roll{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cbk-page-game footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ .cbk-responsive .cbk-play-edge{width:44px;right:0;min-height:100px;align-items:flex-end;padding:7px 3px;gap:6px;border:0;box-shadow:none;background:transparent;isolation:isolate}
+ .cbk-responsive .cbk-play-edge::before{content:"";position:absolute;inset:0 0 0 16px;background:var(--cbk-ui-ink);border:1px solid var(--cbk-ui-accent);border-right:0;border-radius:5px 0 0 5px;box-shadow:0 3px 12px #0003;z-index:-1}
+ .cbk-responsive .cbk-play-edge svg{width:18px;height:18px;margin-right:1px}
+ .cbk-responsive .cbk-play-edge__label{font-size:.75rem;letter-spacing:.07em;margin-right:4px}
+ .cbk-responsive .cbk-play-edge:hover,.cbk-responsive .cbk-play-edge:focus-visible{background:transparent}
+ .cbk-responsive .cbk-play-edge:hover::before,.cbk-responsive .cbk-play-edge:focus-visible::before{background:var(--cbk-ui-accent)}
+ body:has(.cbk-unified-mobile-header details[open]) .cbk-play-edge{display:none!important}
+ .cbk-public-page :is(.cbk-photo-grid,.booking-form,#seniorInquiry,#booking){position:relative;z-index:26}
+ .cbk-page-gallery .cbk-play-edge,.cbk-page-book .cbk-play-edge,.cbk-page-senior .cbk-play-edge{top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none}
+ .cbk-page-gallery .cbk-photo-grid{z-index:auto}
+ .cbk-page-gallery .cbk-play-edge{z-index:19}
+}
+@media(max-width:360px){
+ .cbk-mobile-brand-name{font-size:.625rem}
+ .cbk-page-home .cbk-hero h1{font-size:clamp(1.875rem,10vw,2.25rem)}
+ .cbk-page-home .cbk-work{grid-template-columns:1fr}
+ .cbk-page-home .cbk-image-tile,.cbk-page-home .cbk-image-tile:last-child{aspect-ratio:4/3}
+ .cbk-page-senior .details{grid-template-columns:1fr}
+ .cbk-public-page.studio-body .booking-form{padding:12px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .cbk-page-game .viewfinder{max-width:min(100%,calc((100dvh - 24px) * 1.6));margin-inline:auto}
+ .cbk-unified-mobile-header nav{max-height:calc(100dvh - 62px)}
+}
+@media(prefers-reduced-motion:reduce){.cbk-responsive{scroll-behavior:auto}.cbk-responsive .cbk-play-edge{transition:none}}
+@media print{.cbk-unified-mobile-header{display:none!important}}
+
+/* Shared finish for legacy product pages, in-page navigation and touch targets. */
+.cbk-page-senior,.cbk-page-promotions{background:var(--cbk-ui-paper)}
+@media(max-width:840px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+ .cbk-public-page :where(#work,#services,#register){scroll-margin-top:76px}
+ .cbk-public-page :where(.pdHeroLayout,.pdCardGrid,.pdInfoGrid,.product-grid-two){grid-template-columns:minmax(0,1fr)}
+ .cbk-public-page :where(.product-page h1,.pdHero h1){font-family:var(--cbk-ui-sans);font-size:clamp(1.875rem,8.5vw,2.375rem);line-height:1.08;letter-spacing:-.04em}
+ .cbk-public-page :where(.product-page h2,.pdSectionHead h2,.pdInfoCard h2){font-family:var(--cbk-ui-sans);font-size:clamp(1.375rem,5.9vw,1.75rem);line-height:1.18}
+ .cbk-public-page :where(.product-page p,.pdMain p,.pdInfoCard li){font-family:var(--cbk-ui-sans);font-size:1.0625rem;line-height:1.55}
+ .cbk-public-page :where(.pdButton,.back-link){min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:normal;font-size:.9375rem}
+ .cbk-page-payment-instructions .piAction{min-height:48px;white-space:normal;font-size:1rem}
+ .cbk-page-game .cbk-chapter-picker{scroll-margin-top:12px}
+ .cbk-page-game .cbk-chapter-picker>summary{font-size:.9375rem}
+}

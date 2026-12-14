@@ -26,3 +26,5 @@
   }
   load();
 })();
+// Native mobile menu closes after an in-page jump.
+(()=>{const menu=document.querySelector('.cbk-unified-mobile-header details');if(!menu)return;menu.addEventListener('click',e=>{if(e.target.closest('nav a'))menu.open=false;});menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary')?.focus();}});})();
