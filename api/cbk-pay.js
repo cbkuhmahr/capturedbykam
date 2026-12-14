@@ -45,7 +45,7 @@ function publicSquareMessage(body) {
 
 const CAMPAIGN_FUNCTION = "https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns";
 async function campaignRelay(action,payload,secret){
- const response=await fetch(CAMPAIGN_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","x-cbk-campaign-relay":secret},body:JSON.stringify({action,...payload})});
+ const response=await fetch(CAMPAIGN_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","x-cbk-campaign-relay":secret},body:JSON.stringify({...payload,action})});
  return {response,data:await response.json().catch(()=>({}))};
 }
 async function campaignPayment(body,res,config){
@@ -57,7 +57,8 @@ async function campaignPayment(body,res,config){
  try{
  const locationId=await resolveSquareLocation(accessToken,host);
  if(!locationId)return res.status(503).json({error:"Payment location unavailable."});
- held=await campaignRelay("reserve",body,secret);
+ const {slug,name,email,phone,participant,date,terms_version,request_id,minor,adult,guardian,terms,notes}=body;
+ held=await campaignRelay("reserve",{slug,name,email,phone,participant,date,terms_version,request_id,minor,adult,guardian,terms,notes},secret);
  if(!held.response.ok)return res.status(held.response.status).json({error:held.data.error||"Registration could not be started."});
  const id=held.data.id,amount=held.data.amount_cents;
  if(!id||!Number.isInteger(amount)||amount<100)return res.status(503).json({error:"Reservation unavailable."});
