@@ -99,6 +99,9 @@
   let orders = [];
   let bookings = [];
   let bookingsAvailable = true;
+  let seniorCounts = null;
+  let seniorActionBusy = false;
+  const seniorType = 'Senior Portraits — Holiday Special';
   let orderFilter = "new";
   let photoCounts = new Map();
   const projectSearch = document.getElementById("adminProjectSearch");
@@ -758,6 +761,14 @@
         orders = data.orders || [];
         bookings = data.bookings || [];
         bookingsAvailable = data.bookings_available !== false;
+        seniorCounts = null;
+        try {
+          const senior = await api("campaignAdminSeniorList");
+          seniorCounts = senior.counts || null;
+          const known = new Map(bookings.map(b => [b.id,b]));
+          for(const b of senior.bookings || []) known.set(b.id,b);
+          bookings = Array.from(known.values()).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+        } catch(error) { console.warn("Senior booking controls unavailable."); }
         renderStats();
         renderProjectSelect();
         renderProjects();
@@ -906,6 +917,10 @@
 
   function renderBookings() {
     if (!bookingList) return;
+    const seniorStatus = document.getElementById("seniorBookingCounts");
+    if(seniorStatus) seniorStatus.textContent = seniorCounts
+      ? seniorCounts.paid+" / "+seniorCounts.capacity+" paid · "+seniorCounts.held+" held · "+seniorCounts.remaining+" available · "+seniorCounts.new+" new requests"
+      : "Senior capacity could not be verified. Refresh before sending invoices.";
     const visibleBookings = bookings.filter(booking => includesQuery([booking.name, booking.email, booking.phone, booking.shoot_type, booking.message, booking.preferred_date], bookingSearch.value));
     resultCount("adminBookingCount", visibleBookings.length, bookings.length, "inquiries");
     if (!bookingsAvailable) {
@@ -925,9 +940,17 @@
       const when = new Date(booking.created_at);
       const date = Number.isNaN(when.getTime()) ? "" : when.toLocaleString();
       const contact = booking.email ? '<a href="mailto:' + encodeURIComponent(booking.email) + '">' + escapeHtml(booking.email) + '</a>' : "No email";
+      const isSenior = booking.shoot_type===seniorType;
+      const labels={new:"NEW REQUEST",contacted:"SLOT HELD / AWAITING PAYMENT",booked:"PAYMENT CONFIRMED",closed:"CLOSED"};
+      const validId=/^[0-9a-f-]{36}$/i.test(String(booking.id||""));
+      const btn=(op,label)=>'<button class="button" type="button" data-senior-op="'+op+'" data-senior-id="'+escapeHtml(booking.id)+'">'+label+'</button>';
+      const controls = isSenior && validId && seniorCounts ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
+        +(booking.status==="new" ? (seniorCounts.remaining>0&&Date.now()<Date.parse("2027-01-09T00:00:00-05:00")?btn("hold","Hold spot"):"")+btn("release","Close request") : booking.status==="contacted" ? '<a class="button" href="https://squareup.com/dashboard/invoices" target="_blank" rel="noopener noreferrer">Open Square Invoices ↗</a>'+btn("paid","Confirm $100 paid")+btn("release","Cancel / release") : "")
+        +'</div>' : "";
+      const invoice = isSenior&&booking.status==="booked" ? '<p class="cbk-admin-help">Square invoice: '+escapeHtml(booking.senior_invoice_ref||"Not recorded")+' · Payment date: '+escapeHtml(booking.senior_payment_date||"Not recorded")+'</p>' : "";
       return '<article class="cbk-booking-inquiry">'
         + '<div class="cbk-order-top"><div>'
-        + '<span class="cbk-status cbk-status-new">' + escapeHtml(booking.status || "new") + '</span>'
+        + '<span class="cbk-status cbk-status-new">' + escapeHtml(isSenior?(labels[booking.status]||booking.status):(booking.status||"new")) + '</span>'
         + '<h3>' + escapeHtml(booking.name || "Customer") + ' · ' + escapeHtml(booking.shoot_type || "Project") + '</h3>'
         + '</div><time>' + escapeHtml(date) + '</time></div>'
         + '<div class="cbk-order-contact"><span>' + contact + '</span>'
@@ -935,9 +958,35 @@
         + '<span>' + escapeHtml(booking.preferred_date || "Date TBD") + '</span>'
         + '<span>' + escapeHtml(booking.budget || "Budget TBD") + '</span></div>'
         + '<p class="cbk-booking-note">' + escapeHtml(booking.message || "") + '</p>'
-        + '</article>';
+        + invoice + controls + '</article>';
     }).join("");
   }
+
+  bookingList?.addEventListener("click",async event=>{
+    const button=event.target.closest("[data-senior-op]");
+    if(!button||seniorActionBusy||!seniorCounts)return;
+    const booking=bookings.find(b=>b.id===button.dataset.seniorId&&b.shoot_type===seniorType);
+    if(!booking)return;
+    const operation=button.dataset.seniorOp;
+    const payload={id:booking.id,operation};
+    if(operation==="hold"){
+      if(!confirm("Hold one of the 20 spots for "+booking.name+"? Confirm availability and agreement before sending a full $100 Square invoice. Set the payment deadline no later than January 8, 2027."))return;
+    }else if(operation==="paid"){
+      if(!confirm("Have you independently verified that the matching Square invoice was paid IN FULL for $100, within the promotion period? This records payment; it does not charge the customer."))return;
+      const invoice=prompt("Square invoice ID or unique invoice number");if(!invoice||invoice.trim().length<3)return;
+      const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+      const paidDate=prompt("Actual payment date (YYYY-MM-DD)",today);
+      if(!paidDate||!/^\d{4}-\d{2}-\d{2}$/.test(paidDate))return;
+      Object.assign(payload,{verified:true,invoice_ref:invoice.trim(),payment_date:paidDate});
+    }else if(operation==="release"){
+      if(!confirm("Close this request? If an invoice was sent, cancel it in Square and verify that it is unpaid and no longer payable before releasing the spot."))return;
+      payload.verified=true;
+    }else return;
+    seniorActionBusy=true;button.disabled=true;
+    try{const result=await api("campaignAdminSeniorUpdate",payload);if(!result.ok)throw Error("Booking update failed.");await refreshAll();if(operation==="hold")alert("Spot held. Send the $100 invoice through Square after the customer accepts the agreement.");}
+    catch(error){alert(error.message||"Unable to update booking. Refresh before retrying.");}
+    finally{seniorActionBusy=false;button.disabled=false;}
+  });
 
   function orderStage(order) {
     if (order.fulfillment_status === "sent") return "sent";
