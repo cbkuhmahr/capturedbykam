@@ -1,0 +1,13 @@
+/* CBK — shared game access; no extra JavaScript or functions. */
+.cbk-play-nav-link{font-weight:750;white-space:nowrap}
+.cbk-play-standalone{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;font:750 12px/1.1 system-ui,sans-serif;letter-spacing:.08em}
+.cbk-play-standalone:hover,.cbk-play-nav-link:hover{color:#f3693b}
+.cbk-play-edge{position:fixed;z-index:25;right:0;top:42%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column;width:44px;min-height:114px;padding:10px 4px;background:#171717;color:#f4f1eb!important;text-decoration:none!important;border:1px solid #f3693b;border-right:0;border-radius:5px 0 0 5px;box-shadow:0 4px 18px rgba(0,0,0,.20);font:800 11px/1 system-ui,sans-serif;letter-spacing:.12em;transition:background .15s,color .15s}
+.cbk-play-edge__label{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.cbk-play-edge svg{width:18px;height:18px;flex:none;stroke:#f3693b}
+.cbk-play-edge:hover,.cbk-play-edge:focus-visible{background:#f3693b;color:#171717!important;outline:2px solid #171717;outline-offset:2px}
+.cbk-play-edge:hover svg,.cbk-play-edge:focus-visible svg{stroke:#171717}
+body:has(#orderDrawer.is-open) .cbk-play-edge,body:has(#checkout:not([hidden])) .cbk-play-edge,body:has(input:focus,textarea:focus,select:focus) .cbk-play-edge,body:has(details[open].studio-mobile-nav,details[open].cbk-mobile-menu) .cbk-play-edge,body:has(dialog[open]) .cbk-play-edge{display:none!important}
+@media(max-width:650px){.cbk-play-edge{top:46%;width:44px;min-height:94px;padding:8px 4px}.cbk-play-edge svg{width:16px;height:16px}.cbk-play-edge__label{font-size:10px}}
+@media print{.cbk-play-edge,.cbk-play-standalone,.cbk-play-nav-link{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cbk-play-edge{transition:none}}

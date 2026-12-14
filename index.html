@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/cbk-crox-home.css">
+  <link rel="stylesheet" href="/assets/css/cbk-play-access.css">
 </head>
 <body class="cbk-grid-page">
 <a class="cbk-skip" href="#main">Skip to content</a>
@@ -116,5 +117,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/cbk-supabase.js"></script>
 <script src="assets/js/home.js" defer></script>
-<script>(()=>{const a=document.getElementById('cbk-active-promotion');fetch('https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'catalog'})}).then(r=>r.ok?r.json():null).then(j=>{const c=j?.campaigns?.find(v=>v.remaining>0);if(!c||!a)return;if(c.slug==='senior-portraits-holiday-2027')return;a.textContent=c.title.toUpperCase()+' / $'+(c.price_cents/100).toFixed(2).replace(/\.00$/,'')+' / RESERVE ↗';a.href='/promotions/?offer='+encodeURIComponent(c.slug);a.hidden=false;a.style.display='block'}).catch(()=>{})})();</script></body>
+<script>(()=>{const a=document.getElementById('cbk-active-promotion');fetch('https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'catalog'})}).then(r=>r.ok?r.json():null).then(j=>{const c=j?.campaigns?.find(v=>v.remaining>0);if(!c||!a)return;if(c.slug==='senior-portraits-holiday-2027')return;a.textContent=c.title.toUpperCase()+' / $'+(c.price_cents/100).toFixed(2).replace(/\.00$/,'')+' / RESERVE ↗';a.href='/promotions/?offer='+encodeURIComponent(c.slug);a.hidden=false;a.style.display='block'}).catch(()=>{})})();</script><a class="cbk-play-edge" href="/play/" aria-label="Play CAPTURED, the photography game"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span class="cbk-play-edge__label">PLAY GAME</span></a>
+</body>
 </html>
