@@ -27,16 +27,18 @@
     <a href="about.html">ABOUT</a>
     <a href="shop.html">FIND PHOTOS <span aria-hidden="true">↗</span></a>
     <a href="/play/">PLAY</a>
+    <a href="/promotions/">OFFERS</a>
     <a class="cbk-nav-book" href="book.html">BOOK A SHOOT <span aria-hidden="true">↗</span></a>
   </nav>
   <details class="cbk-mobile-menu">
     <summary>MENU <span aria-hidden="true">+</span></summary>
     <nav class="cbk-mobile-list" aria-label="Mobile navigation">
-      <a href="#work">WORK</a><a href="#services">SERVICES</a><a href="about.html">ABOUT</a><a href="shop.html">FIND PHOTOS ↗</a><a href="book.html">BOOK A SHOOT ↗</a><a href="/play/">PLAY ↗</a>
+      <a href="#work">WORK</a><a href="#services">SERVICES</a><a href="about.html">ABOUT</a><a href="shop.html">FIND PHOTOS ↗</a><a href="book.html">BOOK A SHOOT ↗</a><a href="/play/">PLAY ↗</a><a href="/promotions/">SPECIAL OFFERS ↗</a>
     </nav>
   </details>
 </header>
 <main id="main">
+  <a id="cbk-active-promotion" hidden href="/promotions/" style="background:#f3693b;color:#151515;padding:12px 20px;text-align:center;font-weight:700;text-decoration:none">SPECIAL OFFERS ↗</a>
   <section class="cbk-hero cbk-seamed" aria-labelledby="cbk-hero-title">
     <div class="cbk-hero-copy cbk-panel">
       <div class="cbk-microline"><span><i class="cbk-indicator" aria-hidden="true"></i> INDEPENDENT VISUAL STUDIO</span><span>TOLEDO, OH / USA</span></div>
@@ -110,5 +112,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/cbk-supabase.js"></script>
 <script src="assets/js/home.js" defer></script>
-</body>
+<script>(()=>{const a=document.getElementById('cbk-active-promotion');fetch('https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'catalog'})}).then(r=>r.ok?r.json():null).then(j=>{const c=j?.campaigns?.find(v=>v.remaining>0);if(!c||!a)return;a.textContent=c.title.toUpperCase()+' / 
+</html>+(c.price_cents/100).toFixed(2).replace(/\.00$/,'')+' / RESERVE ↗';a.href='/promotions/?offer='+encodeURIComponent(c.slug);a.hidden=false;a.style.display='block'}).catch(()=>{})})();</script></body>
 </html>
