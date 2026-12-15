@@ -74,17 +74,20 @@ function party(){sky('#1d182b','#463447');for(let i=-17;i<18;i++){const x=i*146;
 box(-2600,277,6200,65,'#30232e');for(let i=-12;i<13;i++){let x=i*260;box(x+5,281,235,46,'#563b48');for(let j=0;j<9;j++){line(x+12+j*26,285,x+12+j*26,323,'#bc867743',2);circle(x+12+j*26,303,2,'#d3a28b')}box(x+7,326,233,9,'#d2a57856');}
 for(let i=-10;i<11;i++){let x=i*300;box(x+30,201,218,67,'#261c29');line(x+30,246,x+248,246,'#c69b65',2);for(let j=0;j<7;j++)bottle(x+47+j*28,242,.8);}
 sign(480,92,'CBK / AFTER HOURS','#efd0a0',24)}
-function stadium(){sky('#182b40','#4b5c6d');crowdRows(18,3,27);box(-2600,98,6200,22,'#223442');for(let i=-10;i<11;i++){floodlight(i*500+80,-54);box(i*200,94,190,12,'#b4c3c53c');}
-box(-2600,120,6200,1000,shade(0,120,0,650,[[0,'#375246'],[1,'#233b34']]));
-// The field is shown from above the sideline, not ground level.
-const left=100,right=860,top=155,bottom=535;box(24,top,912,bottom-top,'#4b754a');for(let i=0;i<20;i++){let x=left+i*38;box(x,top,38,bottom-top,i%2?'#527c51':'#486f47');line(x,top,x,bottom,'#e8e8dbb8',1.4)}box(24,top,76,bottom-top,'#344d3b');box(860,top,76,bottom-top,'#344d3b');
-texture(24,top,912,bottom-top,3100,'#d0dfa51f');ctx.strokeStyle='#e9e9d6';ctx.lineWidth=3;ctx.strokeRect(24,top,912,bottom-top);line(left,top,left,bottom,'#f3f1df',3);line(right,top,right,bottom,'#f3f1df',3);
-for(let i=0;i<=100;i++){const x=100+i*7.6;for(const yy of [top+5,top+143,top+237,bottom-5])line(x,yy-3,x,yy+3,'#f2eed2bd',1.1);if(i%10===0&&i>0&&i<100){const n=Math.min(i,100-i);sign(x+6,top+35,String(n),'#f2ead4',19);sign(x+6,bottom-22,String(n),'#f2ead4',19);}}
-for(const x of [62,898]){ctx.save();ctx.translate(x,345);ctx.rotate(-Math.PI/2);sign(0,0,'END ZONE','#d6e1cc',30);ctx.restore();}
-for(const x of [62,898]){line(x,top-4,x,top-44,'#dcc774',3);line(x-20,top-44,x+20,top-44,'#dcc774',3);line(x-20,top-44,x-20,top-65,'#dcc774',3);line(x+20,top-44,x+20,top-65,'#dcc774',3)}
-// Team areas, benches, yard crew, sideline cameras.
-for(let side=0;side<2;side++){const yy=side?568:137;box(215,yy-6,230,9,'#acada5');box(510,yy-6,230,9,'#acada5');for(let i=0;i<18;i++){const x=195+i*32;oval(x,yy+5,9,5,'#14232b80');box(x-6,yy-10,12,15,i<9?'#d88758':'#283d53');circle(x,yy-11,5,'#d6bf99');}for(const x of [155,805]){box(x-4,yy-22,8,24,'#f5a146');circle(x,yy-24,7,'#f5a146');}}
-sign(480,134,'CBK  /  SIDELINE BROADCAST','#d8e3dc',12);}
+function stadium(){
+ box(0,0,W,H,shade(0,0,0,H,[[0,'#182b40'],[.26,'#4a606f'],[1,'#263e34']]));
+ for(let row=0;row<3;row++){const y=10+row*30;box(0,y+25,W,3,'#8b9ca84c');for(let i=0;i<33;i++){const x=14+i*29+(row%2)*10;oval(x,y+17,10,11,['#354659','#a18066','#536373','#635457'][(i+row)%4]);circle(x,y+3,5,['#a66b46','#d6a17e','#75472f'][(i+row)%3]);}}
+ box(0,103,W,22,'#202e39');for(let i=0;i<9;i++){box(i*110,107,105,14,i%2?'#324655':'#647988');sign(i*110+51,118,i%2?'CBK FOOTBALL':'FOURTH & GOAL','#e7e2d5',8);}
+ box(0,125,W,475,'#314d40');const left=100,right=860,top=155,bottom=535;
+ box(24,top,912,bottom-top,'#4b754a');
+ for(let i=0;i<20;i++){const x=left+i*38;box(x,top,38,bottom-top,i%2?'#527c51':'#486f47');line(x,top,x,bottom,'#e8e8dbb8',1.4);}
+ box(24,top,76,bottom-top,'#344d3b');box(right,top,76,bottom-top,'#344d3b');texture(24,top,912,bottom-top,1600,'#d0dfa51f');
+ ctx.strokeStyle='#e9e9d6';ctx.lineWidth=3;ctx.strokeRect(24,top,912,bottom-top);line(left,top,left,bottom,'#f3f1df',3);line(right,top,right,bottom,'#f3f1df',3);
+ for(let i=0;i<=100;i++){const x=left+i*7.6;for(const yy of [top+5,top+143,top+237,bottom-5])line(x,yy-3,x,yy+3,'#f2eed2bd',1.1);if(i%10===0&&i>0&&i<100){const n=Math.min(i,100-i);sign(x+6,top+35,String(n),'#f2ead4',19);sign(x+6,bottom-22,String(n),'#f2ead4',19);}}
+ for(const x of [62,898]){ctx.save();ctx.translate(x,345);ctx.rotate(-Math.PI/2);sign(0,0,'END ZONE','#d6e1cc',30);ctx.restore();line(x,top-4,x,top-44,'#dcc774',3);line(x-20,top-44,x+20,top-44,'#dcc774',3);line(x-20,top-44,x-20,top-65,'#dcc774',3);line(x+20,top-44,x+20,top-65,'#dcc774',3);}
+ for(let side=0;side<2;side++){const yy=side?568:137;for(const x of [215,510])box(x,yy-6,230,9,'#acada5');for(let i=0;i<18;i++){const x=195+i*32;oval(x,yy+5,9,5,'#14232b80');box(x-6,yy-10,12,15,i<9?'#d88758':'#283d53');circle(x,yy-11,5,'#d6bf99');}for(const x of [155,805]){box(x-4,yy-22,8,24,'#f5a146');circle(x,yy-24,7,'#f5a146');}}
+ sign(480,134,'CBK / SIDELINE BROADCAST','#d8e3dc',12);
+}
 // Each scene owns its own background and actors. One bounded cache, explicitly disposed.
 function createScene(index){
  const isSports=index===1||index===3;
