@@ -58,7 +58,7 @@ function createFootball(){
  if(p.kind==='sack'){routes.rush=[[0,423,310],[.7,423,310],[1.5,385,273],[2.3,314,287],[3.15,278,332],[4.9,278,332]];}
  if(p.kind==='run'||p.kind==='tackle'){routes.qb=[[0,310,342],[.7,310,342],[1.55,310,365],[2.4,280,343],[4.9,280,343]];routes.rb=[[0,258,380],[.7,258,380],[1.55,319,373],[2.2,392,397],[3.45,510,400],[4.9,p.kind==='tackle'?510:735,400]];routes.rush=[[0,423,310],[.7,423,310],[1.8,435,345],[3.45,520,390],[4.9,p.kind==='tackle'?520:575,390]];routes.rg=[[0,380,374],[.7,380,374],[1.8,422,355],[3.4,484,348],[4.9,550,345]];}
  const pos=(id,at)=>{const a=sample(routes[id],at);return point(def?960-a.x:a.x,a.y)};
- const hand=(id,at)=>{const a=pos(id,at);return point(a.x+dir*14,a.y-43)};
+ const hand=(id,at)=>{const a=pos(id,at);return point(a.x+dir*19,a.y-48)};
  const ready=t>=p.window[0]&&t<=p.window[1],live=t>=1.2&&t<=4.95;
  const players=[...offense.map(a=>[a,true]),...defense.map(a=>[a,false])].map(([a,off],i)=>{
   const id=a[0],xy=pos(id,t),team=off!==def?'cbk':'opp';
@@ -105,7 +105,7 @@ function createBasketball(){
  if(p.kind==='steal'){routes.pg=[[0,370,478],[1,440,478],[2.8,590,478],[4.9,625,478]];routes.wingD=[[0,560,525],[1.2,552,522],[2.8,615,485],[4.9,370,440]];}
  if(p.kind==='rebound'){routes.pg=[[0,370,478],[1,440,478],[2,550,478],[4.9,580,480]];routes.bigD=[[0,750,420],[2,770,438],[3.8,820,428],[4.9,760,433]];}
  const pos=(id,at)=>{const a=sample(routes[id],at);return point(def?960-a.x:a.x,a.y)};
- const hand=(id,at)=>{const a=pos(id,at);return point(a.x+dir*20,a.y-62)};
+ const hand=(id,at)=>{const a=pos(id,at);return point(a.x+dir*21,a.y-66)};
  const ready=t>=p.window[0]&&t<=p.window[1],live=t>=1.05&&t<=4.95;
  const players=[...offense.map(a=>[a,true]),...defense.map(a=>[a,false])].map(([a,off],i)=>{
  const id=a[0],xy=pos(id,t),team=off!==def?'cbk':'opp';let pose=t<.3?'normal':'drive',jump=0;
@@ -117,7 +117,7 @@ function createBasketball(){
  });
  const held=(id,dribble=false,at=t)=>{const a=hand(id,at);return {...a,y:dribble?a.y+Math.abs(Math.sin(at*10))*48:a.y,owner:id,flight:false};};
  const flight=(from,to,a,b,height,endpoint)=>{const u=clamp((t-a)/(b-a),0,1),A=hand(from,a),Z=endpoint||hand(to,b);return {x:mix(A.x,Z.x,u),y:mix(A.y,Z.y,u)-Math.sin(Math.PI*u)*height,owner:null,flight:true};};
- const hoop=point(def?100:860,224);let ball,phase='POSSESSION';
+ const hoop=point(def?100:860,296);let ball,phase='POSSESSION';
  switch(p.kind){
  case 'drive':if(t<2.95){ball=held('pg',t<2.55);phase=t<2.55?'DRIVE':'GATHER';}else if(t<3.55){ball=flight('pg','pg',2.95,3.55,75,hoop);phase='LAYUP';}else{ball={x:hoop.x,y:hoop.y+clamp((t-3.55)*90,0,125),owner:null,flight:false};phase='BASKET';}break;
  case 'block':if(t<2.65){ball=held('pg',t<2.4);phase='DRIVE';}else if(t<3.05){ball=flight('pg','bigD',2.65,3.05,35);phase='SHOT';}else{const a=hand('bigD',3.05),u=clamp((t-3.05)/.9,0,1);ball={x:a.x+dir*80*u,y:a.y-45*Math.sin(Math.PI*u)+70*u,owner:null,flight:true};phase='BLOCK';}break;
