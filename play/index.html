@@ -33,7 +33,7 @@ const streetTemplate=[
  {type:'City bus',x:970,y:455,v:-68},
  {type:'Bird',x:390,y:150,v:112}
 ];
-const streetDirections={'Taxi':'CAPTURE THE MOVING TAXI','Cyclist':'CAPTURE THE PEDAL STROKE','Sports car':'CAPTURE THE PASSING CAR','Police cruiser':'CAPTURE THE FLASHING LIGHTS','Motorcycle':'CAPTURE THE RIDER IN MOTION','Pedestrian':'CAPTURE THE CROSSWALK','City bus':'CAPTURE THE BUS IN MOTION','Bird':'CAPTURE THE WINGS IN FLIGHT'};
+const streetDirections={'Taxi':'BONUS NEAR CROSSWALK','Cyclist':'CAPTURE THE PEDAL STROKE','Sports car':'CAPTURE THE PASSING CAR','Police cruiser':'BONUS ON RED FLASH','Motorcycle':'CAPTURE THE RIDER IN MOTION','Pedestrian':'CAPTURE THE CROSSWALK','City bus':'BONUS NEAR CROSSWALK','Bird':'CAPTURE THE WINGS IN FLIGHT'};
 const sportEvents={
  slant:[{title:'QB release',cue:'Photograph the throw',phases:['DROPBACK','BALL IN AIR'],a:2.3,b:3.2,peak:[2.55,2.95],ball:false},{title:'Ball in flight',cue:'Track the pass',phases:['BALL IN AIR'],a:2.65,b:3.25,peak:[2.79,3.12],ball:true}],
  sack:[{title:'Quarterback sack',cue:'Capture defensive contact',a:2.7,b:4.0,peak:[3.05,3.55],ball:false}],
@@ -57,11 +57,11 @@ function buildRound(){
 }
 function objective(){return roundPlan[Math.min(assignment,roundPlan.length-1)]||{name:names[assignment%names.length]};}
 function sportFrame(engine){const o=objective(),t=Math.max(0,(elapsed-stageStart-o.delay)*o.rate),f=engine.frame(o.index,t);return {...f,assignment:o,ready:f.t>=o.peak[0]&&f.t<=o.peak[1],live:f.t>=o.a&&f.t<=o.b};}
-function streetMoment(p){const phase=elapsed*(p.type==='Police cruiser'?7:p.type==='Cyclist'?3.8:p.type==='Bird'?3.5:2.1)+p.phase;
+function streetMoment(p){
  if(p.type==='Pedestrian')return {live:p.y>=414&&p.y<=565,ready:p.y>=448&&p.y<=515};
  if(p.type==='Police cruiser')return {live:true,ready:Math.floor(elapsed*7)%2===0};
- if(p.type==='Cyclist'||p.type==='Bird')return {live:true,ready:Math.sin(phase)>.28};
- return {live:true,ready:Math.sin(phase)>.15};
+ if(p.type==='Cyclist')return {live:true,ready:Math.abs(Math.sin(elapsed*9))>.65};if(p.type==='Bird')return {live:true,ready:Math.sin(elapsed*7+p.x*.002)>.45};
+ const crossing=Math.min(...[300,740].map(x=>Math.abs(x-p.x)));return {live:true,ready:crossing<95};
 }
 const boundedObjectives=()=>level===0||sport();
 const objectiveTotal=()=>level===0?8:sport()?6:0;
@@ -141,7 +141,7 @@ function createScene(index){
   drawBackground();
   if(engine)return drawSportsFrame(index,sportFrame(engine));
   sceneryActors();
-  return (index===0?actors:[...actors].sort((a,b)=>a.y-b.y)).map(p=>{if(index===0){streetSubject(p);return {type:p.type==='Sports car'&&p.decoy?'Traffic':p.type,x:p.x,y:p.y-(p.type==='Bird'?0:p.type==='Pedestrian'?52:p.type==='City bus'?28:20),...streetMoment(p)};}return {...drawParty(p),type:p.type,live:true};});
+  return [...actors].sort((a,b)=>a.y-b.y).map(p=>{if(index===0){streetSubject(p);return {type:p.type==='Sports car'&&p.decoy?'Traffic':p.type,x:p.x,y:p.y-(p.type==='Bird'?0:p.type==='Pedestrian'?52:p.type==='City bus'?28:20),...streetMoment(p)};}return {...drawParty(p),type:p.type,live:true};});
  }
  return {index,engine,advance,draw,dispose,cacheInfo:()=>({width:layer?.width||0,height:layer?.height||0,direct:cacheUnavailable})};
 }
@@ -170,7 +170,7 @@ function sign(x,y,txt,color='#f4f1eb',size=22){ctx.fillStyle=color;ctx.textAlign
 function footballPlayer(s,x,y,pose){const p=person(s,x,y,pose,'football'),head=y-98,shoulder=y-78;oval(x,head-3,17,18,shade(x-18,head-17,x+17,head+12,[[0,'#e8eced'],[.25,s.shirt],[1,'#26313b']]));oval(x-6,head-10,7,3,'#ffffff50');box(x-12,head+1,24,9,'#bfc9c9');for(let i=0;i<3;i++)line(x-12,head+2+i*4,x+12,head+2+i*4,'#394650',1.8);line(x-10,head+1,x-8,head+13,'#394650',2);line(x+10,head+1,x+8,head+13,'#394650',2);oval(x-18,shoulder+6,10,9,s.shirt);oval(x+18,shoulder+6,10,9,s.shirt);line(x-25,shoulder+4,x-12,shoulder+1,'#f4ebd37a',2);line(x+12,shoulder+1,x+25,shoulder+4,'#f4ebd37a',2);return p}
 const currentPlay=()=>{const o=objective();return sport()?[o.side,o.name,o.cue,scene?.engine?.plays[o.index]?.kind]:null;};
 let lastAssignmentKey='';
-function syncAssignment(){const n=names[assignment%names.length],done=objectivesDone();const name=done?'Complete':n;$('assignment').textContent=name;const p=currentPlay();$('actionPhase').hidden=!p;$('actionPhase').classList.remove('action-highlight');$('actionPhase').textContent=p?(level===3?'PRE-SNAP':'POSSESSION'):'';const key=level+':'+assignment;const overlay=$('assignmentOverlay');$('overlayTarget').textContent=done?'COMPLETE':name.toUpperCase();$('objectiveCount').textContent=boundedObjectives()?Math.min(assignment+1,objectiveTotal())+' / '+objectiveTotal():'';$('overlayDirection').textContent=done?(level===0?'ALL EIGHT SUBJECTS CAPTURED':'ALL SIX PLAYS CAPTURED'):p?p[0]+' · '+p[2]:level===0?(n==='Sports car'?'CAPTURE THE RED CAR':streetDirections[n]):'FRAME THE '+n.toUpperCase();if(lastAssignmentKey!==key){lastAssignmentKey=key;overlay.classList.remove('new-assignment');void overlay.offsetWidth;overlay.classList.add('new-assignment');}$('playBrief').hidden=true;$('broadcast').hidden=true;if(level===3&&p){$('broadcastPlay').textContent='PLAY '+Math.min(assignment+1,6)+' / 6';$('broadcastSide').textContent=p[0];}if(p){$('possession').textContent=p[0]+' / PLAY '+Math.min(assignment+1,6)+' OF 6';$('playName').textContent=p[1];$('playDirection').textContent=p[2];const bar=$('playProgress');bar.replaceChildren();for(let i=0;i<6;i++){const b=document.createElement('span');b.className=i<assignment?'done':i===assignment?'current':'';bar.append(b);}}}
+function syncAssignment(){const n=names[assignment%names.length],done=objectivesDone();const name=done?'Complete':n;$('assignment').textContent=name;const p=currentPlay();$('actionPhase').hidden=!p;$('actionPhase').classList.remove('action-highlight');$('actionPhase').textContent=p?(level===3?'PRE-SNAP':'POSSESSION'):'';const key=level+':'+assignment;const overlay=$('assignmentOverlay');$('overlayTarget').textContent=done?'COMPLETE':name.toUpperCase();$('objectiveCount').textContent=boundedObjectives()?Math.min(assignment+1,objectiveTotal())+' / '+objectiveTotal():'';$('overlayDirection').textContent=done?(level===0?'ALL EIGHT SUBJECTS CAPTURED':'ALL SIX PLAYS CAPTURED'):p?p[0]+' · '+p[2]:level===0?(n==='Sports car'?'RED CAR · CROSSWALK BONUS':streetDirections[n]):'FRAME THE '+n.toUpperCase();if(lastAssignmentKey!==key){lastAssignmentKey=key;overlay.classList.remove('new-assignment');void overlay.offsetWidth;overlay.classList.add('new-assignment');}$('playBrief').hidden=true;$('broadcast').hidden=true;if(level===3&&p){$('broadcastPlay').textContent='PLAY '+Math.min(assignment+1,6)+' / 6';$('broadcastSide').textContent=p[0];}if(p){$('possession').textContent=p[0]+' / PLAY '+Math.min(assignment+1,6)+' OF 6';$('playName').textContent=p[1];$('playDirection').textContent=p[2];const bar=$('playProgress');bar.replaceChildren();for(let i=0;i<6;i++){const b=document.createElement('span');b.className=i<assignment?'done':i===assignment?'current':'';bar.append(b);}}}
 function sceneryActors(){if(level===0){for(let i=0;i<24;i++){const x=((i*127+elapsed*(i%3===0?-17:13)+1450)%2900+2900)%2900-970,feet=382+(i%3)*5;const s=make('Pedestrian',x,feet,0,i*1.77,['#9a6649','#d2a383','#684b3a','#b98d6d'][i%4],['#6a7c84','#bda28a','#503e46','#7c8a67','#252f3c'][i%5]);ctx.save();ctx.translate(x,feet);ctx.scale(.46,.46);person(s,0,0,'normal','street');if(i%4===0){box(21,-26,16,26,'#805a3f');line(21,-26,29,-39,'#c7a688',2);line(37,-26,29,-39,'#c7a688',2)}ctx.restore();}}
 else if(level===2){for(let i=0;i<18;i++){const x=(i*137%1540)-270,y=347+(i%3)*15;const s=make('Guest',x,y,0,i*.8,['#99664a','#c39170','#75513d'][i%3],['#483e56','#6d656f','#594650','#9a796d'][i%4]);ctx.save();ctx.translate(x,y);ctx.scale(.61,.61);person(s,0,0,i%3===0?'toast':'normal','party');ctx.restore();}}}
 function drawSportsFrame(index,f){
