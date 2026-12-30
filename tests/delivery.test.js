@@ -28,6 +28,7 @@ test('private delivery lifecycle against isolated storage',async()=>{
   if(pathname==='/rest/v1/cbk_deliveries'){
    if(opts.method==='POST')record={...data,id:randomUUID(),revision:0,photos:[],token:null}
    if(!record||['token','id','revision','listed'].some(k=>q.get(k)?.startsWith('eq.')&&q.get(k)!=='eq.'+record[k]))return Response.json([])
+   if(q.get('token')?.startsWith('like.')&&!record.token?.startsWith(q.get('token').slice(5,-1)))return Response.json([])
    if(opts.method==='PATCH')Object.assign(record,data)
    const r=Response.json([record])
    if(opts.method==='DELETE')record=null
@@ -59,11 +60,18 @@ test('private delivery lifecycle against isolated storage',async()=>{
  assert.equal((await request(delivery,{list:'1'})).code,404)
  const token=record.token
  const open=(password,link=token)=>request(delivery,{},{action:'open',token:link,password})
- assert.equal((await open('wrong')).code,401)
+ const short=Buffer.from(token.slice(0,32),'hex').toString('base64url')
+ assert.equal((await open(undefined,short)).code,401)
+ assert.equal((await open(undefined,short.slice(0,20)+'**')).code,404)
+ assert.equal((await open(undefined,short.slice(1))).code,404)
+ assert.equal((await open(undefined,(short[0]==='a'?'b':'a')+short.slice(1))).code,404)
+ assert.equal((await open('wrong',short)).code,401)
  assert.equal((await open(password,'a'.repeat(64))).code,404)
  assert.equal((await open(password)).code,429)
  record.next_attempt=null
- const {cookie,data}=await open(password)
+ const {cookie,data}=await open(password,short)
+ record.next_attempt=null
+ assert.equal((await open(password)).code,200)
  assert.ok(cookie&&data.photos.length===2&&!data.password_hash)
  assert.equal(data.grant,undefined);assert.equal(data.token,undefined);assert.equal(record.listed,false)
  const photo=data.photos[0].id
@@ -86,12 +94,15 @@ assert all(z.read(n)==open('assets/img/cbk-hero-bridge.jpg','rb').read() for n i
  assert.equal((await get('zip')).code,403)
  assert.equal((await get('zip',{},{selection:photo})).code,403)
  await admin('deactivate')
+ assert.equal((await open(undefined,short)).code,404)
  assert.equal((await get('preview')).code,404)
  await admin('edit',{name:'Family',listed:true,removePassword:true,individual:true,archive:true})
  await admin('publish')
  assert.equal((await open(password)).code,404)
  assert.equal((await get('file')).code,403)
  assert.equal((await open(undefined,record.token)).code,200)
+ assert.equal((await open(undefined,short)).code,404)
+ assert.equal((await open(undefined,Buffer.from(record.token.slice(0,32),'hex').toString('base64url'))).code,200)
  await admin('delete',{confirm:'Family'})
  assert.ok(!record&&objects.size===0)
 })

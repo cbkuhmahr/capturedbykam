@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/g",
+      "destination": "/client.html"
+    },
+    {
       "source": "/api/nfl-game",
       "destination": "/api/nfl-scores?mode=game"
     },

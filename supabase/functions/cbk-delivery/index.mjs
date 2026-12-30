@@ -121,8 +121,25 @@ export async function handle(request){
   check(['POST','GET'].includes(method))
   if(method==='POST'&&b.admin===true)return json(await manage(req,b))
   const opening=req.method==='POST'&&b.action==='open'
-  check(opening?typeof b.token==='string'&&/^[a-f0-9]{64}$/.test(b.token):uuid(q.id),404)
-  const [g]=await rows((opening?'token=eq.'+b.token:'id=eq.'+q.id)+'&deleting=is.false')
+  let filter
+  if(opening){
+   check(typeof b.token==='string',404)
+   if(/^[a-f0-9]{64}$/.test(b.token)){
+    filter='token=eq.'+b.token
+   }else{
+    // New links carry exactly 128 random bits, with no user-supplied wildcards.
+    check(/^[A-Za-z0-9_-]{22}$/.test(b.token),404)
+    const bytes=Buffer.from(b.token,'base64url')
+    check(bytes.length===16&&bytes.toString('base64url')===b.token,404)
+    filter='token=like.'+bytes.toString('hex')+'*'
+   }
+  }else{
+   check(uuid(q.id),404)
+   filter='id=eq.'+q.id
+  }
+  const matches=await rows(filter+'&deleting=is.false&limit=2')
+  check(matches.length===1,404)
+  const [g]=matches
   check(g?.token&&g.photos.length&&g.photos.every(p=>p.ready),404)
 
   const grant=createHmac('sha256',keyValue()).update(g.token+':'+(g.password_hash||'')).digest('hex')

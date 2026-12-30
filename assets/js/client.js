@@ -11,38 +11,54 @@
    form.hidden=![401,429,409].includes(response.status)
    form.reset()
    if(!response.ok)throw Error(g.error||'Please reopen your link.')
-   find('client').querySelector('.tag').textContent=g.listed?'Complimentary gallery':'Private client gallery'
+   document.querySelector('.tag').textContent=g.listed?'Complimentary gallery':'Private client gallery'
    find('client').querySelector('h1').textContent=g.name
-   notice.textContent='Your photographs are ready. '+g.photos.length+' photos'+(g.archive||g.individual?' · Complimentary Download | Full Resolution':' · Preview only')
+   notice.textContent=g.photos.length+(g.photos.length===1?' photo':' photos')+
+    (g.archive||g.individual?' · Full resolution':' · Preview only')
    const url='/api/admin-api?delivery=1&id='+g.id+'&mode='
-   link('View Photos ↓','#photos',controls,'outline')
-   if(g.archive)link('Download All Photos',url+'zip')
+   const all=g.archive&&link('Download all',url+'zip')
+   if(all)all.setAttribute('aria-label','Download all photos as a ZIP')
    const selected=new Set()
-   const choose=g.archive&&g.individual
+   let selecting=false
    const submit=document.createElement('button')
-   if(choose){
+   if(g.archive&&g.individual){
+    const toggle=document.createElement('button')
+    toggle.textContent='Select'
     const download=document.createElement('form')
-    download.action=url+'zip';download.method='post'
+    download.action=url+'zip';download.method='post';download.hidden=true
     const input=document.createElement('input');input.type='hidden';input.name='selection'
-    submit.className='outline';submit.disabled=true;submit.textContent='Download Selected'
+    submit.className='primary';submit.disabled=true;submit.textContent='Download selected'
     download.onsubmit=()=>{input.value=[...selected].join(',')}
-    download.append(input,submit);controls.append(download)
-   }
-   for(const p of g.photos){
-    const item=document.createElement('article'),view=document.createElement('button'),img=new Image()
-    view.dataset.frame='';img.alt=p.name;img.loading='lazy';img.src=url+'preview&photo='+p.id
-    img.onerror=()=>{notice.textContent='A photo could not load. Refresh to check access.'}
-    view.append(img);item.append(view)
-    if(choose){
-     const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox'
-     box.onchange=()=>{
-      if(box.checked)selected.add(p.id);else selected.delete(p.id)
-      submit.disabled=!selected.size;submit.textContent='Download Selected ('+selected.size+')'
+    download.append(input,submit);controls.append(download,toggle)
+    toggle.onclick=()=>{
+     selecting=!selecting
+     toggle.textContent=selecting?'Cancel':'Select'
+     all.hidden=selecting;download.hidden=!selecting
+     selected.clear();submit.disabled=true;submit.textContent='Download selected'
+     for(const frame of photos.children){
+      if(selecting)frame.setAttribute('aria-pressed','false')
+      else frame.removeAttribute('aria-pressed')
      }
-     label.append(box,' Select');item.append(label)
     }
-    if(g.individual)link('Download JPEG',url+'file&photo='+p.id,item,'').setAttribute('aria-label','Download '+p.name)
-    photos.append(item)
+   }
+   for(const [i,p] of g.photos.entries()){
+    const view=document.createElement('button'),img=new Image()
+    view.dataset.frame=''
+    if(g.individual)view.dataset.file=url+'file&photo='+p.id
+    img.alt='Photo '+(i+1)
+    if(i>=12)img.loading='lazy'
+    img.src=url+'preview&photo='+p.id
+    img.onerror=()=>{notice.textContent='A photo could not load. Refresh to check access.'}
+    view.onclick=e=>{
+     if(!selecting)return
+     e.stopPropagation()
+     if(selected.has(p.id))selected.delete(p.id)
+     else selected.add(p.id)
+     view.setAttribute('aria-pressed',String(selected.has(p.id)))
+     submit.disabled=!selected.size
+     submit.textContent=selected.size?'Download ('+selected.size+')':'Download selected'
+    }
+    view.append(img);photos.append(view)
    }
   }catch(e){notice.textContent=e.message}
  }

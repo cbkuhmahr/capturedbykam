@@ -77,17 +77,21 @@
    await call('finish',{id:g.id,photo:info.photo})
   }
  }
+ function galleryLink(token){
+  const bytes=token.slice(0,32).match(/../g).map(pair=>parseInt(pair,16))
+  const code=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+  return location.origin+'/g#'+code
+ }
  function clientMessage(g,url){
   const ready=g.individual||g.archive
-    ? 'Your photos are ready! Tap the link below to view your private gallery and download your full-resolution photos.'
-    : 'Your photos are ready to view! Tap the link below to open your private gallery.'
-  return ['Hey, it’s Kamar from Captured by Kam!',ready,url,
-   g.locked?'I’ll send your gallery password separately.':'',
-   'Thank you for letting me capture these timeless moments.',
-   '— Captured by Kam'].filter(Boolean).join('\n\n')
+   ? 'Your private gallery is ready! Tap below to view and download your full-resolution photos.'
+   : 'Your photos are ready! Use this private link to view them.'
+  return ['Hey, it’s Kamar from Captured by Kam. '+ready,url,
+   g.locked?'I’ll send the password separately.':'',
+   'Thanks for trusting me to capture these moments.'].filter(Boolean).join('\n\n')
  }
  function shareControls(g,row,button){
-  const url=location.origin+'/client.html#'+g.token
+  const url=galleryLink(g.token)
   const editor=document.createElement('details')
   const summary=document.createElement('summary')
   summary.textContent='Preview or edit message'
