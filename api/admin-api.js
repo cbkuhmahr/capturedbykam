@@ -33,6 +33,7 @@ function clearSessionCookie(res) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.query?.delivery === "1") return require("../lib/free-delivery")(req, res);
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });

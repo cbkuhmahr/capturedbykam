@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/css/cbk-admin-workspace.css?v=20261103">
   <link rel="stylesheet" href="/assets/css/cbk-play-access.css">
   <link rel="stylesheet" href="/assets/css/cbk-mobile-standard.css?v=20261214">
+  <link rel="stylesheet" href="/assets/css/delivery-admin.css">
 </head>
 <body class="cbk-responsive cbk-page-admin">
   <a class="wt-skip-link" id="adminSkip" href="#loginPanel">Skip to content</a>
@@ -105,6 +106,9 @@
         </section>
 
         <section class="cbk-admin-view" data-admin-view="galleries" hidden>
+          <label class="deliveryPicker">Gallery type <select id="deliveryType"><option value="paid">Paid Gallery</option><option value="free">Free Client Delivery</option></select></label>
+          <div id="deliveries" hidden></div>
+          <div id="paidPanel">
           <section class="cbk-admin-layout">
             <div class="cbk-admin-card">
               <p class="eyebrow">New gallery</p><h2>Create project.</h2>
@@ -156,6 +160,7 @@
             <p class="cbk-admin-help">Galleries become eligible 15 days after their event and most recent photo upload. Review sales before clicking Clear Dated Gallery. Test orders do not protect photos; real purchased photos and order records remain safe. Cleanup is never automatic.</p>
             <div id="adminProjects" class="cbk-admin-project-list"></div>
           </section>
+          </div>
         </section>
 
         <section class="cbk-admin-view" data-admin-view="bookings" hidden>
@@ -234,5 +239,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
   <script src="assets/js/cbk-supabase.js"></script>
   <script src="assets/js/admin.js?v=20261214-senior-manual" defer></script>
+  <script src="/assets/js/delivery-admin.js" defer></script>
 </body>
 </html>

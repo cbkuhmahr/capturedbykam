@@ -1,0 +1,44 @@
+:root{--ink:#14171e;--paper:#f8f8f6;--blue:#000EAB;--sea:#0080AB;--azure:#0063AB;--violet:#2B00AB;--cobalt:#0047AB;--aqua:#009DAB;--deep:#002AAB;--iris:#0E00AB;--pad:clamp(18px,5vw,100px);--line:#d8dbe1;--accent:var(--blue);--orange:var(--blue)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Space Grotesk",Arial,sans-serif}
+body [hidden]{display:none!important}
+body :focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.mast,.base,.mast nav,.base nav,.actions,.closeout,.switcher{display:flex;align-items:center;gap:clamp(14px,2vw,34px)}
+.mast,.base{font:500 15px/1.4 "Space Grotesk",Arial,sans-serif;letter-spacing:normal;text-transform:none;justify-content:space-between;padding:15px var(--pad);background:white;color:var(--ink);position:relative;z-index:5;border-bottom:1px solid var(--line)}
+body .mast a,.base a,.band a,.cbk-service,.cbk-inline-link,.lead a{text-decoration:none;color:inherit;transition:color .2s,background .2s,transform .2s}
+body .signature,.base strong{font-size:clamp(20px,2.1vw,32px);letter-spacing:-.055em;font-weight:700}
+.signature b,.lead b,.cbk-accent-dot{color:var(--blue)}
+body .mast a:is(:hover,[aria-current]),.band a:hover,.cbk-inline-link:hover{color:var(--cobalt)}
+body :is(.primary,.outline,.studio-button,.button.button-dark,.cbk-download-link,.piAction),#toggle,.viewer button,#deliveries button{display:inline-flex;justify-content:center;align-items:center;padding:13px 20px;border-radius:7px;border:1px solid transparent;font:600 15px/1.3 "Space Grotesk",Arial,sans-serif;min-height:46px;background:var(--blue);color:white!important;cursor:pointer;text-decoration:none;letter-spacing:0;text-transform:none}
+body .mast .primary{background:linear-gradient(110deg,var(--deep),var(--iris))}
+body :is(.primary,.outline,.studio-button,.button.button-dark,#deliveries button):hover{background:var(--violet);color:white!important}
+.lead,.bio,.cbk-shop,.cbk-services,.frames,.studio-work-grid,.offers{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.tag,.cbk-eyebrow,.studio-kicker,.cbk-shop-topline{font:600 12px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--azure)}
+.lead h1,.band h1,.band h2,.cbk-services h2,.cbk-shop h2{font-weight:600;letter-spacing:-.07em;line-height:1.01;margin:18px 0;font-size:clamp(36px,4.3vw,84px);text-wrap:balance}
+.lead p,.bio p,.cbk-shop p,#notice{max-width:39ch;color:#444b55;font-size:clamp(17px,1.4vw,23px)}
+.actions{gap:12px;flex-wrap:wrap;margin-top:30px}
+.band,.cbk-services,.cbk-shop,.offers{padding:clamp(34px,4.6vw,86px) var(--pad);border-bottom:1px solid var(--line)}
+.frames,.studio-work-grid{gap:24px;align-items:start;margin-top:28px}
+.frames button[data-frame]{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;overflow:hidden;border-radius:5px}
+.frames img,.studio-work-card img{width:100%;height:auto;display:block;transition:filter .3s}
+.frames img{aspect-ratio:3/2;object-fit:contain;background:#ebedea}
+.frames button:hover img{filter:brightness(.9)}
+.frames span,.studio-work-overlay{display:block;padding:10px 0;font-weight:600}
+.frames span:after{content:'↗';float:right;color:var(--blue)}
+body :is(.booking-form,.switcher,#unlock,#deliveries) :is(input:not([type=checkbox]),textarea,select){font-family:inherit;line-height:1.4;font-size:16px;min-height:46px;padding:12px;max-width:100%;border:1px solid #959da9;border-radius:6px;background:white;color:var(--ink)}
+#client{min-height:70vh}#photos{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+#photos article{max-width:700px}#photos article>a,#listed a{display:inline-block;padding:14px;color:var(--blue)}
+.viewer{padding:0;border:0;background:#101116;color:white;max-width:none;max-height:none;width:100%;height:100dvh}
+.viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.viewer img{width:100%;height:calc(100% - 90px);object-fit:contain}
+.viewer div{display:flex;align-items:center;gap:12px}.viewer button{padding:12px;background:#30323b}
+@media(prefers-reduced-motion:reduce){body *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--cbk-ui-accent:var(--azure)}
+body .mast #routes .primary{color:white}
+body .mast .signature{color:var(--ink);text-transform:none}
+body .mast #routes a{font-size:15px;font-weight:600;text-transform:none;letter-spacing:normal}
+#photos article{min-width:0}
+#unlock input{margin:6px 0}
+#unlock label{display:inline-block;max-width:100%}
+body #client h1{overflow-wrap:anywhere}
+.mast a{text-decoration:none}#photos{align-items:start}#unlock label{display:block}#photos img{aspect-ratio:3/2;object-fit:contain}#client h1{overflow-wrap:anywhere}@media(max-width:600px){.actions>*{width:100%}.actions button{width:100%}}

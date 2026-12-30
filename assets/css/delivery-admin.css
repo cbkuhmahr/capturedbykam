@@ -1,0 +1,13 @@
+.deliveryPicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;font-weight:700}
+.deliveryPicker select,#deliveries input:not([type=checkbox]),#deliveries button{max-width:100%;padding:11px 14px;font:inherit;min-height:46px;border:1px solid #aab0b8;border-radius:8px;color:#14171e;background:white}
+#deliveries[hidden],#paidPanel[hidden],#deliveries [hidden]{display:none!important}
+#deliveries article,#deliveries form{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px;background:white;border:1px solid #d9dce0;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+#deliveries :is(h2,strong,p){width:100%;margin:0}
+#deliveries label{max-width:100%}
+#deliveries input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+#deliveries button{cursor:pointer;font-weight:600}
+#deliveries button:hover,#freeForm button:first-of-type{color:white;background:#14171e}
+#deliveries button.danger{color:#92222e;background:#fff5f5}
+#deliveries button:disabled{opacity:.5;cursor:default}
+#deliveries [role=status]{position:sticky;top:80px;background:#fff;padding:10px;z-index:2}
+#deliveries [role=status]:empty{display:none}
