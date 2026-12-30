@@ -5,10 +5,17 @@
  <div class="deliveryHead"><h2>New gallery</h2><span class="privateBadge">Private · Unlisted</span></div>
  <div class="deliveryFields">
  <label>Gallery name<input name="title" required maxlength="120" placeholder="Family portraits"></label>
- <label>Password <span>(optional)</span><input name="secret" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="10 or more characters"></label>
+ <div>
+ <label class="check"><input type="checkbox" name="protect" role="switch" autocomplete="off"> Password protection</label>
+ <div id="passwordTools" hidden>
+ <div class="deliveryActions">
+ <input aria-label="Gallery password" name="secret" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" placeholder="Current password kept" disabled>
+ <button type="button" id="copySecret">Copy password</button>
+ <button type="button" id="newSecret">Generate new</button>
  </div>
- <label class="check" hidden><input type="checkbox" name="remove"> Remove password</label>
- <p id="editNote" hidden>Leave the password blank to keep it. Changing password protection requires republishing.</p>
+ <p id="passwordNote" aria-live="polite"></p>
+ </div></div></div>
+ <p id="editNote" hidden>Changing password protection revokes the current link. Publish again to get a new link.</p>
  <div class="deliveryActions">
  <label class="check"><input type="checkbox" name="single" checked> Individual photos</label>
  <label class="check"><input type="checkbox" name="archive" checked> Full gallery ZIP</label>
@@ -18,7 +25,39 @@
  <div class="deliveryHead"><h2>Client galleries</h2><button id="refreshFree" type="button">Refresh</button></div>
  <div id="freeList"></div>`
  const form=panel.querySelector('form'),fields=form.elements,message=panel.querySelector('[role=status]'),list=panel.querySelector('#freeList')
- const [save,cancel]=form.querySelectorAll('button')
+ const save=form.querySelector('.mainAction'),cancel=save.nextElementSibling
+ const tools=form.querySelector('#passwordTools'),copy=form.querySelector('#copySecret'),note=form.querySelector('#passwordNote')
+ const saved=new Map()
+ function generatePassword(){
+  function pick(chars){
+   const byte=new Uint8Array(1)
+   do{crypto.getRandomValues(byte)}while(byte[0]>=256-256%chars.length)
+   return chars[byte[0]%chars.length]
+  }
+  const four=chars=>Array.from({length:4},()=>pick(chars)).join('')
+  let letters
+  do{letters=four('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')}while(!/[A-Z]/.test(letters)||!/[a-z]/.test(letters))
+  return letters+four('0123456789')
+ }
+ function updateSecret(){
+  copy.hidden=!fields.secret.value
+  note.textContent=copy.hidden?'Your current password will stay the same.':'Save a copy before leaving this page. Send it separately from the link.'
+ }
+ function passwordMode(generate){
+  const enabled=fields.protect.checked
+  tools.hidden=fields.secret.disabled=!enabled
+  fields.secret.required=enabled&&!editing?.locked
+  fields.secret.value=enabled&&generate?generatePassword():''
+  updateSecret()
+ }
+ fields.protect.onchange=()=>passwordMode(true)
+ fields.secret.oninput=updateSecret
+ form.querySelector('#newSecret').onclick=()=>passwordMode(true)
+ async function copyPassword(value,status){
+  try{await navigator.clipboard.writeText(value);status.textContent='Password copied.'}
+  catch{status.textContent='Copy this password manually: '+value}
+ }
+ copy.onclick=()=>copyPassword(fields.secret.value,note)
  let editing=null,busy=false
  async function call(action,body={}){
   const response=await fetch('/api/admin-api?delivery=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,admin:true,action})})
@@ -34,7 +73,7 @@
  }
  function edit(g){
   editing=g;form.reset();cancel.hidden=!g
-  fields.remove.parentNode.hidden=!g?.locked
+  fields.protect.checked=!!g?.locked;passwordMode(false)
   panel.querySelector('#editNote').hidden=!g
   form.querySelector('h2').textContent=g?'Edit gallery':'New gallery'
   save.textContent=g?'Save changes':'Create Gallery'
@@ -45,11 +84,15 @@
  }
  form.onsubmit=e=>{
   e.preventDefault()
-  const data={id:editing?.id,name:fields.title.value,individual:fields.single.checked,archive:fields.archive.checked,listed:false,password:fields.secret.value,removePassword:fields.remove.checked}
+  const data={id:editing?.id,name:fields.title.value,individual:fields.single.checked,archive:fields.archive.checked,listed:false,password:fields.protect.checked?fields.secret.value:"",removePassword:!!editing?.locked&&!fields.protect.checked}
   if(data.listed&&!confirm('Show this gallery and its link publicly in Find Your Photos?'))return
-  if(data.removePassword&&!confirm('Remove password protection?'))return
+  if(data.removePassword&&!confirm('Remove password protection and revoke the current link?'))return
+  if(data.password&&editing?.token&&!confirm('Save this password and revoke the current link? You will need to publish again.'))return
   run(async()=>{
    const result=await call(editing?'edit':'create',data)
+   const id=result.id||data.id
+   if(data.password&&!dash.hidden)saved.set(id,data.password)
+   if(data.removePassword)saved.delete(id)
    edit(null);await refresh()
    if(result.id)document.getElementById(result.id)?.scrollIntoView({block:'center'})
    return result.id?'Draft created. Select your finished JPEGs below.':'Changes saved.'
@@ -147,12 +190,19 @@
    }
    function change(action,body={}){
     run(async()=>{
-     await call(action,{id:g.id,...body});edit(null);await refresh()
+     await call(action,{id:g.id,...body})
+     if(action==='delete')saved.delete(g.id)
+     edit(null);await refresh()
      document.getElementById(g.id)?.scrollIntoView({block:'nearest'})
      return action==='publish'?'Published. Tap Copy Message to share.':'Gallery updated.'
     })
    }
    if(!g.deleting){
+    if(g.locked&&saved.has(g.id)){
+     const status=document.createElement('p');status.setAttribute('role','status')
+     button('Copy password',()=>copyPassword(saved.get(g.id),status))
+     row.append(status)
+    }
     button('Edit',()=>edit(g),options)
     if(!g.token){
      const input=document.createElement('input')
@@ -187,7 +237,7 @@
  for(const option of picker.querySelectorAll('button'))option.onclick=()=>{
   if(option.getAttribute('aria-pressed')!=='true')choose(option.dataset.kind)
  }
- function clear(){list.replaceChildren();edit(null);choose('paid');message.textContent=''}
+ function clear(){saved.clear();list.replaceChildren();edit(null);choose('paid');message.textContent=''}
  const dash=document.querySelector('#adminDashboard')
  new MutationObserver(()=>{if(dash.hidden)clear()}).observe(dash,{attributes:true,attributeFilter:['hidden']})
  clear()

@@ -48,8 +48,15 @@ test('private delivery lifecycle against isolated storage',async()=>{
   assert.equal(r.code,200,JSON.stringify(r.data));return r.data
  }
  assert.equal((await request(delivery,{},{admin:true,action:'list'})).code,401)
- const password='long passphrase'
+ for(const invalid of ['abcd1234','ABCD1234','Abc12345','Abcd123','Abcd12345']){
+  assert.equal((await request(delivery,{},{admin:true,action:'create',name:'Family',password:invalid},'cbk_admin_session=ok')).code,400)
+ }
+ const password='aBcD0012'
  const {id}=await admin('create',{name:'Family',password,archive:true,individual:true})
+ const before=record.password_hash
+ assert.ok(before&&!before.includes(password))
+ await admin('edit',{name:'Family',password:'',archive:true,individual:true})
+ assert.equal(record.password_hash,before)
  const original=readFileSync('assets/img/cbk-hero-bridge.jpg')
  for(let i=0;i<2;i++){
   const file=await admin('prepare',{filename:'frame.jpg',size:original.length})
@@ -142,4 +149,27 @@ test('booking requires consent, confirms receipt and keeps email fallback',async
  await send();assert.equal(calls,0)
  values.set('terms','on');await send();assert.equal(reset,true);assert.match(status.textContent,/received/)
  failed=true;await send();assert.match(window.location.href,/^mailto:kam@capturedbykam.com/);assert.equal(button.disabled,false)
+})
+
+test('password switch starts off, generates mixed-case codes and respects saved passwords',()=>{
+ const src=readFileSync('assets/js/delivery-admin.js','utf8')
+ const fields={protect:{checked:false},secret:{}},tools={},copy={},note={},renew={}
+ const context={crypto:require('node:crypto').webcrypto,fields,tools,copy,note,form:{querySelector:()=>renew},editing:null}
+ require('node:vm').runInNewContext(src.slice(src.indexOf(' function generatePassword'),src.indexOf(' async function copyPassword')),context)
+ context.passwordMode(false)
+ assert.ok(tools.hidden&&fields.secret.disabled)
+ fields.protect.checked=true
+ fields.protect.onchange()
+ assert.ok(fields.secret.required&&!tools.hidden&&!copy.hidden)
+ for(let i=0;i<1000;i++){
+  assert.match(fields.secret.value,/^(?=.*[A-Z])(?=.*[a-z])[A-Za-z]{4}[0-9]{4}$/)
+  renew.onclick()
+ }
+ fields.protect.checked=false
+ fields.protect.onchange()
+ assert.ok(fields.secret.disabled&&!fields.secret.value)
+ context.editing={locked:true}
+ fields.protect.checked=true
+ context.passwordMode(false)
+ assert.ok(!fields.secret.value&&!fields.secret.required&&copy.hidden)
 })

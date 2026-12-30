@@ -53,3 +53,12 @@
  .deliveryPicker{width:100%}
  .deliveryPicker button{font-size:13px}
 }
+
+#deliveries [hidden]{display:none!important}
+#freeForm input[role=switch]{appearance:none;width:44px;height:26px;border:1px solid #7d90aa;border-radius:16px;background:#334259;cursor:pointer;flex:none}
+#freeForm input[role=switch]::before{content:"";display:block;margin:3px;width:18px;height:18px;background:white;border-radius:50%}
+#freeForm input[role=switch]:checked{background:var(--accent);border-color:var(--accent)}
+#freeForm input[role=switch]:checked::before{transform:translateX(18px);background:#151923}
+#freeForm input[role=switch]:focus-visible{outline:2px solid white;outline-offset:3px}
+#passwordTools input[name=secret]{flex:1 1 11em;min-width:0;font:600 16px monospace;letter-spacing:.06em}
+#passwordTools #passwordNote{margin-top:6px;font-size:13px}

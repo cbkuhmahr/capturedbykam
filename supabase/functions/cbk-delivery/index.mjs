@@ -41,7 +41,8 @@ async function settings(b){
  const fields={name,individual:b.individual===true,archive:b.archive===true,listed:false}
  if(b.removePassword)fields.password_hash=null
  if(b.password){
-  check(typeof b.password==='string'&&b.password.length>=10&&b.password.length<=128,400,'Use a password of 10–128 characters.')
+  const generated=typeof b.password==='string'&&/^(?=.*[A-Z])(?=.*[a-z])[A-Za-z]{4}[0-9]{4}$/.test(b.password)
+  check(generated||(typeof b.password==='string'&&b.password.length>=10&&b.password.length<=128),400,'Use four mixed-case letters and four digits, or a custom password of 10–128 characters.')
   const salt=randomBytes(16).toString('hex')
   fields.password_hash=salt+':'+(await derive(b.password,salt)).toString('hex')
  }
