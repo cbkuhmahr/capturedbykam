@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f1f0eb">
+<meta name="theme-color" content="#f5f5f2">
 <meta name="description" content="Captured by Kam — photography and motion in Toledo, Ohio. Book a shoot or find and buy your event photography.">
 <meta property="og:title" content="Captured by Kam | Photography & Motion">
 <meta property="og:description" content="Photography that moves with the moment. Book coverage or find your event photos.">
@@ -15,92 +15,122 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/cbk-crox-home.css">
-  <link rel="stylesheet" href="/assets/css/cbk-play-access.css">
-  <link rel="stylesheet" href="/assets/css/cbk-mobile-standard.css?v=20261214">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--blue:#0047ab;--pad:clamp(18px,5vw,90px);--ink:#15171b}
+body{background:#f5f5f2;color:var(--ink);font:16px 'Space Grotesk',Arial,sans-serif}
+a,button,summary{color:inherit;font:inherit;background:none;text-decoration:none;border:none;cursor:pointer;padding:0}
+.cbk-skip:not(:focus){position:absolute;left:-200vw}
+header,.row,nav,.actions,#cbk-game-challenge,dialog div,.logo,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:12px var(--pad);position:relative;z-index:2}
+.logo{font:bold italic 36px/.96 Arial;letter-spacing:-.1em;gap:0}
+.logo i,.cbk-accent-dot,#event-photos a,header a:hover,.cbk-service:hover{color:var(--blue)}
+.logo span{margin-left:14px;font:bold 15px Arial;letter-spacing:-.04em}
+nav,summary,small,#cbk-senior-holiday,footer span,.cbk-service span,.cbk-eyebrow{font:600 12px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+summary{list-style:none;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+header nav{position:absolute;right:0;top:100%;background:white;padding:24px var(--pad);align-items:start;flex-direction:column}
+@media(min-width:1050px){summary{display:none}details::details-content{content-visibility:visible}header nav{position:static;flex-direction:row;padding:0;background:none}details:not([open])>nav{display:flex}}
+#cbk-senior-holiday{display:flex;align-items:center;justify-content:center;gap:2vw;background:var(--blue);color:white;padding:12px 6px}
+#cbk-senior-holiday b,#cbk-game-challenge b{text-decoration:underline;text-underline-offset:4px}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;min-height:clamp(450px,44vw,760px);padding:var(--pad);color:white;background:#132335}
+.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:-2}
+.hero:after{content:'';background:linear-gradient(90deg,#06122488,transparent 85%),linear-gradient(0deg,#030d1dd9,transparent 85%);z-index:-1}
+h1,h2,.actions,.cbk-service strong,footer strong{font-weight:700;letter-spacing:-.065em;line-height:.98}
+h1{font-size:clamp(36px,7.6vw,144px);margin:20px 0;text-transform:uppercase}
+.hero p{font-size:clamp(16px,1.4vw,22px);line-height:1.4;max-width:37ch}
+#cbk-game-challenge{background:#090b10;color:white;padding:16px var(--pad);font-size:14px}
+#cbk-game-challenge span{color:#d2d8e0;font-size:12px}
+.actions{gap:0;background:#22252a;color:white;font-size:clamp(18px,3vw,50px)}
+.actions a{width:50%;padding:clamp(24px,3.5vw,60px) var(--pad)}
+.actions a:first-child,[aria-pressed=true]{background:var(--blue);color:white}
+.actions a:hover,#cbk-senior-holiday:hover,#filters button:hover{background:#0063ab;color:white}
+#work,#event-photos,#services,footer{padding:clamp(32px,4vw,74px) var(--pad)}
+h2{font-size:clamp(32px,4vw,80px)}
+.row{flex-wrap:wrap}
+#filters button,dialog button{min-height:44px;padding:0 16px}
+#photos,#featuredWorkGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin-top:24px}
+#photos img,.studio-work-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#photos button:hover{outline:3px solid #0080ab}
+dialog{margin:auto;background:#101216;color:white;border:none;max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:#080b10f5}
+body:has(dialog[open]){overflow:hidden}
+dialog img{display:block;width:94vw;height:80dvh;object-fit:contain}
+dialog div{justify-content:center;gap:8px}
+dialog button{font-size:20px}
+#event-photos{background:#e6e9ed;padding-block:26px}
+#shop-title,#event-photos h2{font-size:28px}
+#featuredWorkGrid{grid-template-columns:repeat(4,1fr)}
+#featuredWorkGrid:empty,#featuredWorkGrid:has(.studio-work-empty),.studio-work-overlay span{display:none}
+.studio-work-card img{aspect-ratio:2}
+.studio-work-card{overflow-wrap:anywhere}
+#services{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cbk-services-title{grid-column:1/-1}
+.cbk-eyebrow{display:none}
+.cbk-service{border-top:1px solid #bbb;padding-top:15px;position:relative}
+.cbk-service strong{display:block;font-size:clamp(20px,2.4vw,40px);margin:12px 0}
+.cbk-service-arrow{position:absolute;right:0}
+footer{background:#101216;color:white}
+footer strong{display:block;font-size:clamp(32px,4vw,82px);margin-top:16px}
+footer nav{flex-wrap:wrap;justify-content:start;margin:22px 0}
+footer a:hover,footer .cbk-accent-dot{color:#65d6ed}
+@media(max-width:760px){
+.logo span{font-size:13px}
+#cbk-senior-holiday{font-size:clamp(9px,2.65vw,12px);letter-spacing:0}
+.hero{min-height:430px;padding-bottom:32px}
+.hero img{object-position:61% center}
+h1{font-size:11vw}
+#cbk-game-challenge{display:grid;grid-template-columns:1fr auto;gap:6px}
+#cbk-game-challenge b{grid-column:2;grid-row:1/3}
+.actions a{padding-inline:3vw;text-align:center;font-size:4.7vw}
+#photos{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+#photos button:first-child{grid-column:1/-1}
+#photos button:first-child img{aspect-ratio:1.35;object-position:center 44%}
+#filters button{padding:0 10px;font-size:14px}
+#services,#featuredWorkGrid{grid-template-columns:repeat(2,1fr)}
+.cbk-service small{font-size:10px}
+footer{display:block}
+footer strong{margin-bottom:30px}
+}
+header>nav{display:none}
+@media(min-width:1050px){header>nav{display:flex}details{display:none}}
+.edge{position:fixed;right:0;bottom:18%;writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 6px;background:#12161e;color:white;border-right:3px solid var(--blue);font:600 10px monospace;text-transform:uppercase;letter-spacing:.12em}
+body:has(dialog[open]) .edge{display:none}
+</style>
 </head>
 <body class="cbk-grid-page cbk-responsive cbk-public-page cbk-page-home">
 <a class="cbk-skip" href="#main">Skip to content</a>
-<header class="cbk-unified-mobile-header" aria-label="CBK mobile header"><a class="cbk-mobile-brand" href="/" aria-label="Captured by Kam home"><span class="cbk-mobile-brand-mark">CBK<b>.</b></span><span class="cbk-mobile-brand-name">CAPTURED BY KAM<br>PHOTO / MOTION</span></a><details><summary>MENU</summary><nav aria-label="Mobile navigation"><a href="/#work">Work</a><a href="/#services">Services</a><a href="/about.html">About</a><a href="/shop.html">Find Photos</a><a href="/promotions/">Special Offers</a><a href="/play/">Play</a><a href="/book.html">Book a Shoot ↗</a></nav></details></header><header data-cbk-desktop-header class="cbk-head">
-  <a class="cbk-name" href="index.html" aria-label="Captured by Kam home"><span class="cbk-name-mark">CBK<span class="cbk-accent-dot">.</span></span><span class="cbk-name-descriptor">CAPTURED BY KAM<br>PHOTO / MOTION</span></a>
-  <nav class="cbk-nav" aria-label="Main navigation">
-    <a href="#work">WORK</a>
-    <a href="#services">SERVICES</a>
-    <a href="about.html">ABOUT</a>
-    <a href="shop.html">FIND PHOTOS <span aria-hidden="true">↗</span></a>
-    <a href="/play/">PLAY</a>
-    <a href="/promotions/">OFFERS</a>
-    <a class="cbk-nav-book" href="book.html">BOOK A SHOOT <span aria-hidden="true">↗</span></a>
-  </nav>
-  <details class="cbk-mobile-menu">
-    <summary>MENU <span aria-hidden="true">+</span></summary>
-    <nav class="cbk-mobile-list" aria-label="Mobile navigation">
-      <a href="#work">WORK</a><a href="#services">SERVICES</a><a href="about.html">ABOUT</a><a href="shop.html">FIND PHOTOS ↗</a><a href="book.html">BOOK A SHOOT ↗</a><a href="/play/">PLAY ↗</a><a href="/promotions/">SPECIAL OFFERS ↗</a>
-    </nav>
-  </details>
-</header>
+<header class="cbk-unified-mobile-header">
+<a class="logo" href="/">CBK<i>.</i><span>Captured by Kam</span></a>
+<nav aria-label="Main">
+<a href="#work">Portfolio</a><a href="#services">Services</a><a href="/about.html">About</a><a href="/shop.html">Find photos</a><a href="/promotions/">Offers</a><a href="/play/">Play</a><a href="/book.html">Book a shoot ↗</a>
+</nav><details><summary>Menu ＋</summary><nav aria-label="Main">
+<a href="#work">Portfolio</a><a href="#services">Services</a><a href="/about.html">About</a><a href="/shop.html">Find photos</a><a href="/promotions/">Offers</a><a href="/play/">Play</a><a href="/book.html">Book a shoot ↗</a>
+</nav></details></header>
 <main id="main">
-  <section id="cbk-senior-holiday" aria-label="Senior portrait holiday special" style="background:#f3693b;color:#151515;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px clamp(18px,4vw,50px);border-bottom:1px solid #151515">
-    <div><p style="font-size:12px;letter-spacing:.12em;font-weight:800;margin:0 0 4px">CLASS OF 2027 / HOLIDAY SPECIAL</p><h2 style="font-size:clamp(25px,4vw,44px);line-height:1;letter-spacing:-.045em;margin:0 0 8px">SENIOR PORTRAITS. $100.</h2><p style="margin:0;font-weight:550">Cap &amp; gown · 2 outfit changes · 2 locations · First 20 paid reservations.</p></div>
-    <a href="/senior-portraits/" style="background:#151515;color:#fff;text-decoration:none;padding:14px 20px;font-weight:800;white-space:nowrap">VIEW SPECIAL / REQUEST SESSION ↗</a>
-  </section><script>(()=>{const expire=()=>{if(Date.now()>=Date.parse('2027-01-09T00:00:00-05:00'))document.getElementById('cbk-senior-holiday').style.display='none';};expire();window.addEventListener('focus',expire);setInterval(expire,30000)})();</script>
-  <a id="cbk-active-promotion" hidden href="/promotions/" style="background:#f3693b;color:#151515;padding:12px 20px;text-align:center;font-weight:700;text-decoration:none">SPECIAL OFFERS ↗</a>
-  <section class="cbk-hero cbk-seamed" aria-labelledby="cbk-hero-title">
-    <div class="cbk-hero-copy cbk-panel">
-      <div class="cbk-microline"><span><i class="cbk-indicator" aria-hidden="true"></i> INDEPENDENT VISUAL STUDIO</span><span>TOLEDO, OH / USA</span></div>
-      <h1 id="cbk-hero-title">EVERY FRAME<span class="cbk-accent-dot">.</span><br>EVERY PROJECT<span class="cbk-accent-dot">.</span></h1>
-      <div class="cbk-hero-bottom">
-        <span class="cbk-caption-code">CBK / 001 — EST. 2025</span>
-        <p>Photography and motion for people, sports, events, and stories worth holding on to.</p>
-      </div>
-    </div>
-    <div class="cbk-hero-image cbk-panel">
-      <img src="assets/img/cbk-hero-bridge.jpg" alt="Toledo bridge and river photographed by Captured by Kam" fetchpriority="high">
-      <div class="cbk-corner-label"><span>IMAGE / 001</span><span>SELECTED WORK</span></div>
-    </div>
-  </section>
-  <section id="cbk-game-challenge" aria-label="CAPTURED high score challenge" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#151515;color:#f4f1eb;padding:16px clamp(16px,4vw,40px);border-bottom:1px solid #454541"><div><small style="color:#f3693b;font-weight:700;letter-spacing:.08em">CBK / CAPTURED. HIGH SCORE CHALLENGE</small><h2 style="font-size:clamp(20px,3vw,32px);letter-spacing:-.04em;line-height:1.1;margin:3px 0">WIN A FREE FAMILY PHOTO SESSION.</h2><p style="margin:0;font-size:13px">30 seconds · 8 assignments · Highest qualifying score by Jan 8, 2027 wins.</p></div><a href="/play/?mode=challenge&amp;src=homepage" style="background:#f3693b;color:#151515;text-decoration:none;padding:12px 17px;font-weight:800">TAKE THE CHALLENGE ↗</a></section><script>(()=>{const expiry=Date.parse('2027-01-09T05:00:00Z');const check=()=>{if(Date.now()>=expiry)document.getElementById('cbk-game-challenge').style.display='none';};check();window.addEventListener('focus',check);setInterval(check,30000)})();</script>
-  <section class="cbk-entry cbk-seamed" aria-label="What brings you here">
-    <a class="cbk-entry-link cbk-panel cbk-entry-book" href="book.html"><span class="cbk-entry-eyebrow">01 / NEED SOMETHING CAPTURED?</span><span class="cbk-entry-label">BOOK A SHOOT <span aria-hidden="true">↗</span></span><span class="cbk-entry-meta">PORTRAITS / SPORTS / EVENTS / CREATIVE</span></a>
-    <a class="cbk-entry-link cbk-panel cbk-entry-shop" href="shop.html"><span class="cbk-entry-eyebrow">02 / ALREADY BEEN PHOTOGRAPHED?</span><span class="cbk-entry-label">FIND YOUR PHOTOS <span aria-hidden="true">↗</span></span><span class="cbk-entry-meta">BROWSE / SELECT / PAY / DOWNLOAD</span></a>
-  </section>
-  <div class="cbk-ticker" aria-hidden="true"><span>PHOTOGRAPHY <b>✳</b> MOTION <b>✳</b> PORTRAITS <b>✳</b> SPORTS <b>✳</b> LIVE EVENTS <b>✳</b> CREATIVE WORK <b>✳</b> PHOTOGRAPHY <b>✳</b> MOTION <b>✳</b> PORTRAITS <b>✳</b> SPORTS</span></div>
-  <section class="cbk-work cbk-seamed" id="work" aria-labelledby="work-title">
-    <div class="cbk-section-aside cbk-panel">
-      <p class="cbk-eyebrow">03 / THE WORK</p>
-      <h2 id="work-title">A BETTER<br>LOOK.</h2>
-      <p>People, places, and the split seconds in between.</p>
-      <span class="cbk-aside-detail">SELECTED FRAMES / CBK ARCHIVE</span>
-    </div>
-    <figure class="cbk-image-tile cbk-panel">
-      <img src="images/images.09.JPG" alt="Barber at work, photographed by Captured by Kam" loading="lazy">
-      <figcaption>01 / THE HUMAN ELEMENT</figcaption>
-    </figure>
-    <figure class="cbk-image-tile cbk-panel">
-      <img src="images/images.01.JPG" alt="Underwater details photographed by Captured by Kam" loading="lazy">
-      <figcaption>02 / COLOR & DETAIL</figcaption>
-    </figure>
-    <figure class="cbk-image-tile cbk-panel">
-      <img src="images/images.011.JPG" alt="Fire performer photographed by Captured by Kam" loading="lazy">
-      <figcaption>03 / ENERGY & ACTION</figcaption>
-    </figure>
-  </section>
-  <section class="cbk-shop cbk-seamed" id="event-photos" aria-labelledby="shop-title">
-    <div class="cbk-shop-intro cbk-panel">
-      <p class="cbk-eyebrow"><span class="cbk-indicator" aria-hidden="true"></span> 04 / EVENT PHOTO STORE</p>
-      <h2 id="shop-title">FIND<br>YOUR<br>FRAME<span class="cbk-accent-dot">.</span></h2>
-      <p>See yourself in the action. Browse an event, select your favorites, and receive your purchased photos without the watermark.</p>
-      <a class="cbk-inline-link" href="shop.html">BROWSE ALL GALLERIES <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="cbk-shop-gallery cbk-panel">
-      <div class="cbk-shop-topline"><span>AVAILABLE EVENT GALLERIES</span><span>CBK / SHOP</span></div>
-      <div id="featuredWorkGrid" class="studio-work-grid" aria-label="Open event galleries">
-        <div class="studio-work-empty">LOADING EVENT GALLERIES… <a href="shop.html">OPEN PHOTO STORE ↗</a></div>
-      </div>
-    </div>
-  </section>
-  <section class="cbk-services cbk-seamed" id="services" aria-labelledby="services-title">
-    <div class="cbk-services-title cbk-panel"><span class="cbk-eyebrow">05 / CAPABILITIES</span><h2 id="services-title">WHAT I<br>CAPTURE<span class="cbk-accent-dot">.</span></h2></div>
+  <a id="cbk-senior-holiday" href="/senior-portraits/"><span>Class of 2027</span> Senior portraits · $100 <b>View special ↗</b></a><script>(()=>{const expire=()=>{if(Date.now()>=Date.parse('2027-01-09T00:00:00-05:00'))document.getElementById('cbk-senior-holiday').style.display='none';};expire();window.addEventListener('focus',expire);setInterval(expire,30000)})();</script>
+  <a id="cbk-active-promotion" hidden href="/promotions/" style="background:#0047ab;color:white;padding:12px 20px;text-align:center;font-weight:700;text-decoration:none">SPECIAL OFFERS ↗</a>
+  <section class="hero">
+<img src="assets/img/cbk-hero-bridge.jpg" fetchpriority="high" alt="Toledo’s blue suspension bridge over the river">
+<small>Toledo, Ohio　 /　 Photo + Motion</small>
+<h1>Every frame.<br>Every project.</h1>
+<p>Photography and motion for people, sports, events, and stories worth holding on to.</p>
+</section>
+<a id="cbk-game-challenge" href="/play/?mode=challenge&amp;src=homepage"><strong>Win a free family photo session</strong><span>30 seconds · 8 assignments · Highest qualifying score by Jan 8, 2027 wins.</span><b>Play ↗</b></a><script>(()=>{const expiry=Date.parse('2027-01-09T05:00:00Z');const check=()=>{if(Date.now()>=expiry)document.getElementById('cbk-game-challenge').style.display='none';};check();window.addEventListener('focus',check);setInterval(check,30000)})();</script>
+  <div class="actions"><a href="/book.html">Book a shoot ↗</a><a href="/shop.html">Find your photos ↗</a></div>
+<section id="work">
+<div class="row"><h2>Portfolio</h2><div id="filters" role="group" aria-label="Portfolio filters"></div></div>
+<div id="photos">
+<button data-category="People"><img loading="lazy" src="images/images.09.JPG" alt="A close shave at the barbershop"></button>
+<button data-category="Detail"><img loading="lazy" src="images/images.01.JPG" alt="Coral and violet underwater textures"></button>
+<button data-category="People"><img loading="lazy" src="images/images.011.JPG" alt="Chef cooking over an open flame"></button>
+</div>
+<dialog aria-label="Portfolio viewer"><img alt=""><div><button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button><button autofocus>Close ×</button></div></dialog>
+</section>
+<section id="event-photos"><div class="row"><h2>Event galleries</h2><a href="/shop.html">Browse all ↗</a></div>
+<div id="featuredWorkGrid"></div></section>
+<section class="cbk-services cbk-seamed" id="services" aria-labelledby="services-title">
+    <div class="cbk-services-title cbk-panel"><span class="cbk-eyebrow">05 / CAPABILITIES</span><h2 id="services-title">Services<span class="cbk-accent-dot">.</span></h2></div>
     <a class="cbk-service cbk-panel" href="book.html"><span>01 /</span><strong>SPORTS</strong><small>GAMES · TEAMS · ATHLETES</small><span class="cbk-service-arrow" aria-hidden="true">↗</span></a>
     <a class="cbk-service cbk-panel" href="book.html"><span>02 /</span><strong>PORTRAITS</strong><small>PEOPLE · FAMILIES · SENIORS</small><span class="cbk-service-arrow" aria-hidden="true">↗</span></a>
     <a class="cbk-service cbk-panel" href="book.html"><span>03 /</span><strong>EVENTS</strong><small>MILESTONES · COMMUNITY</small><span class="cbk-service-arrow" aria-hidden="true">↗</span></a>
@@ -108,7 +138,7 @@
   </section>
 </main>
 <footer class="cbk-footer cbk-seamed">
-  <div class="cbk-footer-lead cbk-panel"><span>CAPTURED BY KAM / PHOTO & MOTION</span><strong>TIMELESS<br>AUTHENTICITY<span class="cbk-accent-dot">.</span></strong></div>
+  <div class="cbk-footer-lead cbk-panel"><span>CAPTURED BY KAM / PHOTO & MOTION</span><strong>Timeless authenticity<span class="cbk-accent-dot">.</span></strong></div>
   <div class="cbk-footer-info cbk-panel">
     <span>TOLEDO, OHIO — AVAILABLE FOR PROJECT INQUIRIES</span>
     <nav aria-label="Footer"><a href="/play/">PLAY ↗</a><a href="book.html">BOOK A SHOOT ↗</a><a href="shop.html">FIND PHOTOS ↗</a><a href="about.html">ABOUT</a><a href="https://www.instagram.com/CapturedBy_Kam" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="mailto:hello@capturedbykam.com">EMAIL ↗</a></nav>
@@ -119,6 +149,43 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/cbk-supabase.js"></script>
 <script src="assets/js/home.js" defer></script>
-<script>(()=>{const a=document.getElementById('cbk-active-promotion');fetch('https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'catalog'})}).then(r=>r.ok?r.json():null).then(j=>{const c=j?.campaigns?.find(v=>v.remaining>0);if(!c||!a)return;if(c.slug==='senior-portraits-holiday-2027')return;a.textContent=c.title.toUpperCase()+' / $'+(c.price_cents/100).toFixed(2).replace(/\.00$/,'')+' / RESERVE ↗';a.href='/promotions/?offer='+encodeURIComponent(c.slug);a.hidden=false;a.style.display='block'}).catch(()=>{})})();</script><a class="cbk-play-edge" href="/play/" aria-label="Play CAPTURED, the photography game"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span class="cbk-play-edge__label">PLAY GAME</span></a>
-</body>
+<script>(()=>{const a=document.getElementById('cbk-active-promotion');fetch('https://waiopvueoobwrnlctmua.supabase.co/functions/v1/cbk-campaigns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'catalog'})}).then(r=>r.ok?r.json():null).then(j=>{const c=j?.campaigns?.find(v=>v.remaining>0);if(!c||!a)return;if(c.slug==='senior-portraits-holiday-2027')return;a.textContent=c.title.toUpperCase()+' / $'+(c.price_cents/100).toFixed(2).replace(/\.00$/,'')+' / RESERVE ↗';a.href='/promotions/?offer='+encodeURIComponent(c.slug);a.hidden=false;a.style.display='block'}).catch(()=>{})})();</script><script>
+(()=>{
+ const photos=document.querySelector('#photos'), viewer=document.querySelector('dialog');
+ const tiles=[...photos.children], controls=viewer.querySelectorAll('button');
+ let visible=tiles,index=0,start;
+ function show(i){
+   index=(i+visible.length)%visible.length;
+   const source=visible[index].firstElementChild;
+   Object.assign(viewer.querySelector('img'),{src:source.src,alt:source.alt});
+   viewer.querySelector('span').textContent=(index+1)+' / '+visible.length;
+   controls[0].disabled=controls[1].disabled=visible.length===1;
+   if(!viewer.open)viewer.showModal();
+ }
+ for(const category of new Set(['All',...tiles.map(t=>t.dataset.category)])){
+   const button=document.createElement('button');
+   button.textContent=category;
+   button.setAttribute('aria-pressed',category==='All');
+   document.querySelector('#filters').append(button);
+   button.onclick=()=>{
+     for(const item of button.parentNode.children)item.setAttribute('aria-pressed',item===button);
+     visible=tiles.filter(t=>!(t.hidden=category!=='All'&&category!==t.dataset.category));
+   };
+ }
+ tiles.forEach(t=>t.onclick=()=>show(visible.indexOf(t)));
+ controls[0].onclick=()=>show(index-1);
+ controls[1].onclick=()=>show(index+1);
+ controls[2].onclick=()=>viewer.close();
+ viewer.onkeydown=e=>{
+   if(e.key==='ArrowLeft')show(index-1);
+   if(e.key==='ArrowRight')show(index+1);
+ };
+ viewer.ontouchstart=e=>start=e.touches[0].clientX;
+ viewer.ontouchend=e=>{
+   const dx=start-e.changedTouches[0].clientX;
+   if(Math.abs(dx)>50)show(index+Math.sign(dx));
+ };
+})();
+</script>
+<a class="edge" href="/play/">Play game</a></body>
 </html>
