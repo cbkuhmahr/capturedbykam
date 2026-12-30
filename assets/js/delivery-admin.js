@@ -41,7 +41,7 @@
  }
  function updateSecret(){
   copy.hidden=!fields.secret.value
-  note.textContent=copy.hidden?'Your current password will stay the same.':'Save a copy before leaving this page. Send it separately from the link.'
+  note.textContent=copy.hidden?'Your current password will stay the same.':'Copy Message includes this password. Save it before reloading or locking admin.'
  }
  function passwordMode(generate){
   const enabled=fields.protect.checked
@@ -125,12 +125,12 @@
   const code=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
   return location.origin+'/g#'+code
  }
- function clientMessage(g,url){
+ function clientMessage(g,url,password){
   const ready=g.individual||g.archive
    ? 'Your private gallery is ready! Tap below to view and download your full-resolution photos.'
    : 'Your photos are ready! Use this private link to view them.'
   return ['Hey, it’s Kamar from Captured by Kam. '+ready,url,
-   g.locked?'I’ll send the password separately.':'',
+   g.locked&&password?'Password: '+password:'',
    'Thanks for trusting me to capture these moments.'].filter(Boolean).join('\n\n')
  }
  function shareControls(g,row,button){
@@ -139,20 +139,34 @@
   const summary=document.createElement('summary')
   summary.textContent='Preview or edit message'
   const draft=document.createElement('textarea')
-  draft.value=clientMessage(g,url)
+  let password=g.locked?saved.get(g.id):null
+  draft.value=clientMessage(g,url,password)
   draft.rows=9;draft.setAttribute('aria-label','Message for '+g.name)
   editor.append(summary,draft)
   const feedback=document.createElement('p')
   feedback.setAttribute('role','status')
   const manual=document.createElement('textarea')
   manual.readOnly=true;manual.hidden=true;manual.rows=3;manual.setAttribute('aria-label','Gallery link')
+  if(g.locked&&!password)feedback.textContent='To include the password, enter it when you tap Copy Message.'
   async function copy(linkOnly){
    manual.hidden=true
+   if(!linkOnly&&g.locked&&!password){
+    password=prompt('Enter the current password for '+g.name+' to include it in the message. This does not change the gallery password.')
+    if(!password)return
+   }
    let text=linkOnly?url:draft.value.trim()
    if(!text.includes(url))text=(text+'\n\n'+url).trim()
+   if(!linkOnly&&g.locked){
+    const line='Password: '+password
+    text=text.replace(/^Password:[^\n]*(?:\n{1,2}|$)/gmi,'').trim()
+    if(!text.includes(url))text=(text+'\n\n'+url).trim()
+    text=text.replace(url,()=>url+'\n\n'+line)
+    draft.value=text
+    if(!saved.has(g.id))password=null
+   }
    try{
     await navigator.clipboard.writeText(text)
-    feedback.textContent=linkOnly?'Link copied.':'Message and link copied. Ready to paste.'
+    feedback.textContent=linkOnly?'Link copied.':g.locked?'Message, link and password copied.':'Message and link copied. Ready to paste.'
    }catch{
     const field=linkOnly?manual:draft
     if(linkOnly)manual.hidden=false

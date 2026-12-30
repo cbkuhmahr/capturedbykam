@@ -173,3 +173,38 @@ test('password switch starts off, generates mixed-case codes and respects saved 
  context.passwordMode(false)
  assert.ok(!fields.secret.value&&!fields.secret.required&&copy.hidden)
 })
+
+test('Copy Message includes the matching password only for protected galleries',async()=>{
+ const src=readFileSync('assets/js/delivery-admin.js','utf8')
+ const saved=new Map([['one','AbcD0099'],['two','zXyA3412']])
+ let copied,entered
+ const context={saved,location:{origin},btoa,prompt:()=>entered,
+  navigator:{clipboard:{writeText:t=>{copied=t}}},
+  document:{createElement:()=>({append(){},setAttribute(){}})}}
+ require('node:vm').runInNewContext(src.slice(src.indexOf(' function galleryLink'),src.indexOf(' async function refresh')),context)
+ function buttons(id,locked){
+  const actions={}
+  context.shareControls({id,locked,individual:true,token:'ab'.repeat(32)},{append(){}},(label,fn)=>{actions[label]=fn;return {}})
+  return actions
+ }
+ const a=buttons('one',true)
+ await a['Copy Link']()
+ const url=copied
+ assert.equal(url,context.galleryLink('ab'.repeat(32)))
+ await a['Copy Message']()
+ assert.ok(copied.includes(url+'\n\nPassword: AbcD0099\n\nThanks'))
+ const first=copied
+ await a['Copy Message']()
+ assert.equal(copied,first)
+ await buttons('two',true)['Copy Message']()
+ assert.ok(copied.includes('zXyA3412')&&!copied.includes('AbcD0099'))
+ await buttons('one',false)['Copy Message']()
+ assert.doesNotMatch(copied,/password|AbcD0099/i)
+ copied=null
+ const reopened=buttons('other',true)
+ await reopened['Copy Message']()
+ assert.equal(copied,null)
+ entered='WeRt0077'
+ await reopened['Copy Message']()
+ assert.ok(copied.includes('Password: WeRt0077'))
+})
