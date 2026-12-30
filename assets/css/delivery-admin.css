@@ -1,13 +1,55 @@
-.deliveryPicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;font-weight:700}
-.deliveryPicker select,#deliveries input:not([type=checkbox]),#deliveries button{max-width:100%;padding:11px 14px;font:inherit;min-height:46px;border:1px solid #aab0b8;border-radius:8px;color:#14171e;background:white}
-#deliveries[hidden],#paidPanel[hidden],#deliveries [hidden]{display:none!important}
-#deliveries article,#deliveries form{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px;background:white;border:1px solid #d9dce0;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
-#deliveries :is(h2,strong,p){width:100%;margin:0}
-#deliveries label{max-width:100%}
-#deliveries input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
-#deliveries button{cursor:pointer;font-weight:600}
-#deliveries button:hover,#freeForm button:first-of-type{color:white;background:#14171e}
-#deliveries button.danger{color:#92222e;background:#fff5f5}
-#deliveries button:disabled{opacity:.5;cursor:default}
-#deliveries [role=status]{position:sticky;top:80px;background:#fff;padding:10px;z-index:2}
+/* Only the gallery workspace uses these controls. */
+[data-admin-view="galleries"]{grid-template-columns:minmax(0,1fr);gap:16px}
+#cbkBusinessPanel:has([data-admin-view="galleries"]:not([hidden])) .cbk-admin-data-bar{margin:0;padding:10px 0;align-items:center;gap:8px}
+#cbkBusinessPanel:has([data-admin-view="galleries"]:not([hidden])) .cbk-admin-data-bar>*{width:auto;flex:initial}
+.deliveryPicker{display:grid;grid-template-columns:1fr 1.3fr;width:min(100%,430px);padding:4px;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.deliveryPicker button,#deliveries button{font-size:14px;line-height:1.3;min-height:44px;font-weight:650;color:var(--text);border-radius:9px;padding:10px 16px;background:var(--panel2);border:1px solid #42536a}
+.deliveryPicker button{background:transparent;border:1px solid transparent;color:#bdcada;padding:9px 6px}
+.deliveryPicker button[aria-pressed=true]{color:var(--accent);border-color:#715932;background:var(--accent-soft)}
+#paidPanel,#deliveries,#freeList,#freeForm,#deliveries article{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+#paidPanel .cbk-admin-layout{gap:16px}
+#paidPanel .cbk-admin-card{padding:clamp(16px,2.4vw,24px)}
+#paidPanel .cbk-admin-form{margin-top:14px;gap:12px}
+#paidPanel .cbk-admin-form label{min-width:0;gap:5px}
+#paidPanel input[type=date]{display:block;box-sizing:border-box;min-width:0;width:100%;max-width:100%}
+#paidPanel input::-webkit-date-and-time-value{text-align:left}
+#paidPanel .cbk-admin-form-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:10px}
+#freeForm,#deliveries article{padding:clamp(16px,2.5vw,24px);background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:var(--radius);scroll-margin-top:130px}
+#deliveries h2,#deliveries h3,#deliveries p{margin:0;overflow-wrap:anywhere}
+#deliveries h2{font-size:20px}
+#deliveries h3{font-size:18px}
+#deliveries p,#freeList{font-size:14px;color:#bcc9da}
+#deliveries .deliveryHead,#deliveries .deliveryActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+#deliveries .deliveryHead{justify-content:space-between}
+#deliveries .privateBadge,#deliveries .liveBadge{border-radius:99px;padding:5px 11px;font-size:12px;font-weight:650;color:#c4d6ee;background:#213149}
+#deliveries .liveBadge{color:#90eac3;background:#13392f}
+.deliveryFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#deliveries label{color:#d2ddec;font-size:14px;min-width:0}
+#deliveries label span{font-weight:400;color:#afbed0}
+#deliveries input,#deliveries textarea{font-size:16px;color:var(--text);background:#0c1522;max-width:100%}
+#deliveries .check{display:inline-flex;gap:9px;align-items:center;min-height:44px;padding-right:10px;cursor:pointer}
+#deliveries input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--accent)}
+#deliveries input[type=file]{flex:1 1 210px;width:auto;padding:7px;font-size:14px}
+#deliveries input::file-selector-button{border:0;background:#263951;color:var(--text);padding:7px 10px;border-radius:6px;margin-right:10px}
+#deliveries .mainAction{color:#211907;background:var(--accent);border-color:var(--accent)}
+#freeForm .mainAction{margin-left:auto}
+#deliveries .danger{color:var(--red);border-color:#76404e;background:#341f2a}
+#deliveries summary{cursor:pointer;min-height:44px;padding:11px 0;color:#bfd3ee;font-weight:600}
+#deliveries details{border-top:1px solid var(--line);min-width:0}
+#deliveries article{gap:8px;padding-bottom:10px}
+#deliveries article>.deliveryActions{margin:7px 0}
+#deliveries [role=status]{color:var(--green);overflow-wrap:anywhere}
 #deliveries [role=status]:empty{display:none}
+#deliveries>[role=status]{background:var(--panel2);border-radius:10px;padding:12px;scroll-margin-top:130px}
+#deliveries #refreshFree{border:0;background:none;color:var(--blue)}
+#deliveries textarea{display:block;line-height:1.5}
+@media(max-width:620px){
+ .deliveryFields{grid-template-columns:1fr}
+ #deliveries .deliveryActions{gap:8px}
+ #deliveries .check{font-size:13px;padding-right:0;gap:6px}
+ #freeForm .mainAction,#deliveries input[type=file]{flex-basis:100%}
+ #deliveries .deliveryActions button{flex-grow:1;padding:10px}
+ #deliveries article .mainAction{flex-basis:100%}
+ .deliveryPicker{width:100%}
+ .deliveryPicker button{font-size:13px}
+}
