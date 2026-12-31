@@ -3,8 +3,8 @@
 Design-only review branch, based on production commit `f0b90ac12d925cc41a785e4565e62459bdedeb3c`. Do not merge or promote without Kam's explicit approval.
 
 - One shared Cobalt (#0047AB) design layer for 20 public/operational pages. Public navigation and portfolio are consistent; private delivery is deliberately minimal; studio admin and campaign manager use a dark cobalt workspace.
-- Full-width existing bridge photograph; compact senior promotion, three portfolio covers leading to a dedicated portfolio with a keyboard/touch viewer, compact open-event gallery section, no ticker. Only the four images already presented in the public site/approved preview are included. The portfolio never queries client-gallery records.
-- Existing booking, shop, checkout, admin, campaign, QR, Photo Day, product and game screens retain their existing controls. About is intentionally short until Kam provides his own introduction; no invented bio or quotation.
+- The full-width bridge photograph leads into three covers for the separate portfolio and its keyboard and touch viewer. The “Find your photos” menu link and homepage button open the photo shop, where the event gallery listings live.
+- Booking uses Cobalt accents for the process steps, senior portrait promotion, and form. About features Kam’s supplied portrait and his introduction about writing for The Eastern Echo. Existing booking, shop, checkout, admin, campaign, QR, Photo Day, product, and game screens retain their controls.
 - No API, Supabase migration, authentication, payment, pricing, gallery date/naming, storage, customer records, or Vercel routing changes. No new serverless functions. The legacy font comparison utility and separate First & Goal sports workspace are not redesigned.
 
 ## Verification
