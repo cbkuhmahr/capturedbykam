@@ -13,7 +13,7 @@
       .order("event_date",{ascending:false,nullsFirst:false})
       .limit(4);
     if (error || !data?.length) {
-      grid.innerHTML = '<div class="studio-work-empty">Selected work is being refreshed. Current galleries remain available in the Photo Shop.</div>';
+      grid.innerHTML = '<div class="studio-work-empty">No open event galleries right now.</div>';
       return;
     }
     grid.innerHTML = data.map((p) => {
@@ -21,7 +21,7 @@
         ? '<img src="'+publicUrl(p.cover_path)+'" alt="" loading="lazy">'
         : '<div style="height:100%;display:grid;place-items:center;background:#d9d3ca;font-weight:800">CBK</div>';
       return '<a class="studio-work-card" href="gallery.html?project='+encodeURIComponent(p.slug)+'">'+image+
-        '<div class="studio-work-overlay"><span>Selected Work</span><strong>'+escapeHtml(p.title)+'</strong></div></a>';
+        '<div class="studio-work-overlay"><strong>'+escapeHtml(p.title)+'</strong></div></a>';
     }).join("");
   }
   load();
